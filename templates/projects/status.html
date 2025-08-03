@@ -1,0 +1,357 @@
+{% extends "base.html" %} {% block title %}Project Status - ProjectWright{%
+endblock %} {% block content %}
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+            Project Generation Status
+        </h1>
+        <p class="text-gray-600">Tracking progress for your project</p>
+    </div>
+
+    <!-- Project Information Card -->
+    <div class="bg-white shadow-lg rounded-lg p-8 mb-6">
+        <div class="border-b border-gray-200 pb-6 mb-6">
+            <h2 class="text-xl font-semibold text-gray-900 mb-4">
+                {{ project.topic }}
+            </h2>
+
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-600"
+            >
+                <div>
+                    <span class="font-medium">Student:</span> {{
+                    project.student_name }}
+                </div>
+                <div>
+                    <span class="font-medium">School:</span> {{ project.school
+                    }}
+                </div>
+                <div>
+                    <span class="font-medium">Subject:</span> {{ project.subject
+                    }}
+                </div>
+                <div>
+                    <span class="font-medium">Supervisor:</span> {{
+                    project.supervisor_name }}
+                </div>
+                <div>
+                    <span class="font-medium">Degree:</span> {{
+                    project.degree_type }}
+                </div>
+                <div>
+                    <span class="font-medium">Started:</span> {{
+                    project.created_at.strftime('%B %d, %Y at %I:%M %p') }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Display -->
+        <div class="text-center mb-8">
+            <div
+                id="status-indicator"
+                class="inline-flex items-center px-4 py-2 rounded-full text-sm font-medium mb-4"
+            >
+                <!-- Status will be updated by JavaScript -->
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                <div
+                    id="progress-bar"
+                    class="bg-blue-600 h-3 rounded-full transition-all duration-500 ease-out"
+                    style="width: 0%"
+                ></div>
+            </div>
+
+            <div id="progress-text" class="text-sm text-gray-600 mb-4">
+                Initializing project generation...
+            </div>
+
+            <div
+                id="progress-percentage"
+                class="text-2xl font-bold text-gray-900"
+            >
+                0%
+            </div>
+        </div>
+
+        <!-- Status Messages -->
+        <div id="status-messages" class="space-y-3 mb-6">
+            <!-- Messages will be populated by JavaScript -->
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+                id="view-project-btn"
+                class="hidden bg-green-600 text-white px-6 py-3 rounded-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition duration-200 font-medium"
+            >
+                <svg
+                    class="w-5 h-5 inline mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    ></path>
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                    ></path>
+                </svg>
+                View Project
+            </button>
+
+            <button
+                id="refresh-btn"
+                class="bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200 font-medium"
+            >
+                <svg
+                    class="w-5 h-5 inline mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                    ></path>
+                </svg>
+                Refresh Status
+            </button>
+
+            <a
+                href="{{ url_for('dashboard') }}"
+                class="bg-gray-600 text-white px-6 py-3 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition duration-200 font-medium text-center"
+            >
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Help Information -->
+    <div class="bg-blue-50 border border-blue-200 rounded-lg p-6">
+        <div class="flex items-start">
+            <svg
+                class="w-5 h-5 text-blue-600 mt-0.5 mr-3"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+            >
+                <path
+                    fill-rule="evenodd"
+                    d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
+                    clip-rule="evenodd"
+                ></path>
+            </svg>
+            <div>
+                <h3 class="text-sm font-medium text-blue-800 mb-2">
+                    Generation Process
+                </h3>
+                <div class="text-sm text-blue-700 space-y-1">
+                    <p>
+                        • <strong>Initializing:</strong> Setting up project
+                        structure
+                    </p>
+                    <p>
+                        • <strong>Generating:</strong> Creating content chapter
+                        by chapter
+                    </p>
+                    <p>
+                        • <strong>Formatting:</strong> Applying academic
+                        formatting standards
+                    </p>
+                    <p>
+                        • <strong>Completed:</strong> Project ready for review
+                        and download
+                    </p>
+                </div>
+                <p class="mt-3 text-sm text-blue-600">
+                    Generation typically takes 2-5 minutes depending on project
+                    complexity. This page will automatically refresh to show
+                    progress.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+    const projectId = {{ project.id }};
+    let statusInterval;
+    let isCompleted = false;
+
+    // Status configuration
+    const statusConfig = {
+        'pending': {
+            color: 'bg-yellow-100 text-yellow-800',
+            icon: '⏳',
+            message: 'Project is pending generation...'
+        },
+        'generating': {
+            color: 'bg-blue-100 text-blue-800',
+            icon: '🔄',
+            message: 'Generating project content...'
+        },
+        'formatting': {
+            color: 'bg-purple-100 text-purple-800',
+            icon: '📝',
+            message: 'Applying formatting and structure...'
+        },
+        'completed': {
+            color: 'bg-green-100 text-green-800',
+            icon: '✅',
+            message: 'Project generation completed!'
+        },
+        'failed': {
+            color: 'bg-red-100 text-red-800',
+            icon: '❌',
+            message: 'Project generation failed. Please try again.'
+        },
+        'correcting': {
+            color: 'bg-orange-100 text-orange-800',
+            icon: '🔧',
+            message: 'Processing corrections...'
+        }
+    };
+
+    function updateStatus() {
+        fetch(`/projects/api/progress/${projectId}`)
+            .then(response => response.json())
+            .then(data => {
+                const status = data.status || 'pending';
+                const progress = Math.min(Math.max(data.progress || 0, 0), 100);
+                const message = data.message || 'Processing...';
+
+                // Update status indicator
+                const statusIndicator = document.getElementById('status-indicator');
+                const config = statusConfig[status] || statusConfig['pending'];
+                statusIndicator.className = `inline-flex items-center px-4 py-2 rounded-full text-sm font-medium mb-4 ${config.color}`;
+                statusIndicator.innerHTML = `
+                    <span class="mr-2">${config.icon}</span>
+                    ${status.charAt(0).toUpperCase() + status.slice(1)}
+                `;
+
+                // Update progress bar
+                const progressBar = document.getElementById('progress-bar');
+                progressBar.style.width = `${progress}%`;
+
+                // Update progress text
+                document.getElementById('progress-text').textContent = message;
+                document.getElementById('progress-percentage').textContent = `${Math.round(progress)}%`;
+
+                // Add status message
+                addStatusMessage(config.icon, message, new Date().toLocaleTimeString());
+
+                // Handle completion
+                if (status === 'completed' && !isCompleted) {
+                    isCompleted = true;
+                    clearInterval(statusInterval);
+                    document.getElementById('view-project-btn').classList.remove('hidden');
+
+                    // Add completion message
+                    addStatusMessage('🎉', 'Project generation completed successfully!', new Date().toLocaleTimeString(), 'success');
+
+                    // Show notification
+                    if ('Notification' in window && Notification.permission === 'granted') {
+                        new Notification('ProjectWright', {
+                            body: 'Your project has been generated successfully!',
+                            icon: '/static/images/logo.png'
+                        });
+                    }
+                } else if (status === 'failed') {
+                    clearInterval(statusInterval);
+                    addStatusMessage('⚠️', 'Generation failed. Please contact support if this persists.', new Date().toLocaleTimeString(), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error fetching status:', error);
+                addStatusMessage('⚠️', 'Error checking status. Retrying...', new Date().toLocaleTimeString(), 'error');
+            });
+    }
+
+    function addStatusMessage(icon, message, time, type = 'info') {
+        const messagesContainer = document.getElementById('status-messages');
+        const messageDiv = document.createElement('div');
+
+        let colorClass = 'bg-gray-50 border-gray-200';
+        if (type === 'success') colorClass = 'bg-green-50 border-green-200';
+        else if (type === 'error') colorClass = 'bg-red-50 border-red-200';
+        else if (type === 'warning') colorClass = 'bg-yellow-50 border-yellow-200';
+
+        messageDiv.className = `flex items-center p-3 border rounded-lg ${colorClass}`;
+        messageDiv.innerHTML = `
+            <span class="mr-3 text-lg">${icon}</span>
+            <div class="flex-1">
+                <span class="text-sm text-gray-700">${message}</span>
+            </div>
+            <span class="text-xs text-gray-500">${time}</span>
+        `;
+
+        // Add to top of messages
+        messagesContainer.insertBefore(messageDiv, messagesContainer.firstChild);
+
+        // Keep only last 5 messages
+        while (messagesContainer.children.length > 5) {
+            messagesContainer.removeChild(messagesContainer.lastChild);
+        }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', function() {
+        // Request notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        // Set up view project button
+        document.getElementById('view-project-btn').addEventListener('click', function() {
+            window.location.href = `/projects/view/${projectId}`;
+        });
+
+        // Set up refresh button
+        document.getElementById('refresh-btn').addEventListener('click', function() {
+            updateStatus();
+            this.innerHTML = `
+                <svg class="w-5 h-5 inline mr-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+                Refreshing...
+            `;
+
+            setTimeout(() => {
+                this.innerHTML = `
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                    Refresh Status
+                `;
+            }, 1000);
+        });
+
+        // Initial status update
+        updateStatus();
+
+        // Start polling every 3 seconds
+        statusInterval = setInterval(updateStatus, 3000);
+
+        // Clean up on page unload
+        window.addEventListener('beforeunload', function() {
+            if (statusInterval) {
+                clearInterval(statusInterval);
+            }
+        });
+
+        // Add initial message
+        addStatusMessage('🚀', 'Status tracking started', new Date().toLocaleTimeString());
+    });
+</script>
+{% endblock %}

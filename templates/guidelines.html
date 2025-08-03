@@ -1,0 +1,608 @@
+{% extends "base.html" %}
+{% block title %}Academic Guidelines - ProjectWright{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-16 bg-neo-bg-purple">
+    <div class="subtle-pattern absolute inset-0 opacity-50"></div>
+
+    <!-- Gentle geometric elements -->
+    <div class="absolute top-10 left-16 w-16 h-16 bg-neo-soft-blue soft-border soft-rounded opacity-60 animate-soft-float"></div>
+    <div class="absolute bottom-20 right-20 w-12 h-12 bg-neo-soft-green soft-border soft-rounded rotate-soft-1 opacity-50"></div>
+
+    <div class="soft-container text-center relative z-10">
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-4 text-neo-black">
+            Academic Guidelines
+        </h1>
+        <p class="text-lg text-neo-medium-gray max-w-3xl mx-auto mb-6">
+            Our AI follows strict academic standards and university-specific guidelines to ensure your projects meet institutional requirements and academic integrity standards.
+        </p>
+        <div class="soft-card bg-neo-white max-w-2xl mx-auto">
+            <p class="text-neo-black font-medium">
+                <i class="fas fa-graduation-cap text-neo-soft-purple mr-2"></i>
+                University-compliant • APA Standards • Academic Excellence
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Supported Universities -->
+<section class="py-16 bg-neo-white">
+    <div class="soft-container">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl font-bold mb-4 text-neo-black">
+                Supported Universities
+            </h2>
+            <p class="text-neo-medium-gray max-w-2xl mx-auto">
+                We've carefully studied the academic requirements of major Ghanaian universities to ensure perfect compliance.
+            </p>
+        </div>
+
+        <div class="soft-grid soft-grid-3 gap-8">
+            <!-- AAMUSTED -->
+            <div class="soft-card soft-card-accent">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-neo-bg-blue soft-rounded flex items-center justify-center mr-4">
+                        <i class="fas fa-university text-neo-soft-blue"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-semibold text-neo-black">AAMUSTED</h3>
+                        <p class="text-sm text-neo-medium-gray">Primary Focus</p>
+                    </div>
+                </div>
+                <p class="text-neo-medium-gray text-sm mb-4">
+                    Akenten Appiah-Menka University of Skills Training and Entrepreneurial Development
+                </p>
+                <div class="space-y-2 text-sm">
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>ITPDLL Guidelines Compliant</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>APA 7th Edition Format</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>8-Chapter Project Structure</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>Times New Roman, 12pt, 1.5 spacing</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- University of Ghana -->
+            <div class="soft-card soft-card-success">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-neo-bg-green soft-rounded flex items-center justify-center mr-4">
+                        <i class="fas fa-graduation-cap text-neo-soft-green"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-semibold text-neo-black">University of Ghana</h3>
+                        <p class="text-sm text-neo-medium-gray">Fully Supported</p>
+                    </div>
+                </div>
+                <p class="text-neo-medium-gray text-sm mb-4">
+                    Ghana's premier research university with comprehensive academic standards
+                </p>
+                <div class="space-y-2 text-sm">
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>UG Academic Writing Standards</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>APA/MLA Reference Styles</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>Standard Chapter Structure</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>Double-spaced formatting</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KNUST -->
+            <div class="soft-card soft-card-warning">
+                <div class="flex items-center mb-4">
+                    <div class="w-12 h-12 bg-neo-bg-yellow soft-rounded flex items-center justify-center mr-4">
+                        <i class="fas fa-cogs text-neo-soft-yellow"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-xl font-semibold text-neo-black">KNUST</h3>
+                        <p class="text-sm text-neo-medium-gray">Tech Focused</p>
+                    </div>
+                </div>
+                <p class="text-neo-medium-gray text-sm mb-4">
+                    Kwame Nkrumah University of Science and Technology
+                </p>
+                <div class="space-y-2 text-sm">
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>KNUST Project Guidelines</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>IEEE/APA Reference Styles</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>Technical Project Format</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-2"></i>
+                        <span>Engineering standards compliant</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <p class="text-neo-medium-gray mb-4">
+                Don't see your university? <a href="#" class="text-neo-soft-blue hover:underline">Contact us</a> and we'll add support for it!
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Project Structure Guide -->
+<section class="py-16 bg-neo-light-gray">
+    <div class="soft-container">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl font-bold mb-4 text-neo-black">
+                Standard Project Structure
+            </h2>
+            <p class="text-neo-medium-gray max-w-2xl mx-auto">
+                Our AI generates projects following the standard academic structure used by Ghanaian universities.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="soft-card">
+                <div class="space-y-6">
+                    <!-- Preliminary Pages -->
+                    <div class="border-l-4 border-neo-soft-blue pl-6">
+                        <h3 class="font-display text-xl font-semibold mb-3 text-neo-black">
+                            Preliminary Pages
+                        </h3>
+                        <div class="soft-grid soft-grid-2 gap-4 text-sm">
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-alt text-neo-soft-blue mr-2"></i>
+                                    <span>Title Page</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-alt text-neo-soft-blue mr-2"></i>
+                                    <span>Declaration Page</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-alt text-neo-soft-blue mr-2"></i>
+                                    <span>Dedication (Optional)</span>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-alt text-neo-soft-blue mr-2"></i>
+                                    <span>Acknowledgements</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-alt text-neo-soft-blue mr-2"></i>
+                                    <span>Table of Contents</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-alt text-neo-soft-blue mr-2"></i>
+                                    <span>List of Tables/Figures</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Chapters -->
+                    <div class="border-l-4 border-neo-soft-green pl-6">
+                        <h3 class="font-display text-xl font-semibold mb-3 text-neo-black">
+                            Main Chapters
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="soft-card bg-neo-bg-green">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-neo-black">Chapter 1: Introduction</h4>
+                                        <p class="text-sm text-neo-medium-gray">Background, problem statement, objectives</p>
+                                    </div>
+                                    <i class="fas fa-play text-neo-soft-green"></i>
+                                </div>
+                            </div>
+                            <div class="soft-card bg-neo-bg-blue">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-neo-black">Chapter 2: Literature Review</h4>
+                                        <p class="text-sm text-neo-medium-gray">Theoretical framework, related works</p>
+                                    </div>
+                                    <i class="fas fa-book text-neo-soft-blue"></i>
+                                </div>
+                            </div>
+                            <div class="soft-card bg-neo-bg-yellow">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-neo-black">Chapter 3: Methodology</h4>
+                                        <p class="text-sm text-neo-medium-gray">Research design, data collection methods</p>
+                                    </div>
+                                    <i class="fas fa-cogs text-neo-soft-yellow"></i>
+                                </div>
+                            </div>
+                            <div class="soft-card bg-neo-bg-purple">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-neo-black">Chapters 4-6: Results & Analysis</h4>
+                                        <p class="text-sm text-neo-medium-gray">Findings, data analysis, discussion</p>
+                                    </div>
+                                    <i class="fas fa-chart-bar text-neo-soft-purple"></i>
+                                </div>
+                            </div>
+                            <div class="soft-card bg-neo-bg-teal">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <h4 class="font-semibold text-neo-black">Chapter 7: Conclusion</h4>
+                                        <p class="text-sm text-neo-medium-gray">Summary, recommendations, limitations</p>
+                                    </div>
+                                    <i class="fas fa-flag-checkered text-neo-soft-teal"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- References & Appendices -->
+                    <div class="border-l-4 border-neo-soft-pink pl-6">
+                        <h3 class="font-display text-xl font-semibold mb-3 text-neo-black">
+                            End Matter
+                        </h3>
+                        <div class="soft-grid soft-grid-2 gap-4 text-sm">
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-quote-right text-neo-soft-pink mr-2"></i>
+                                    <span>References (APA Style)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-paperclip text-neo-soft-pink mr-2"></i>
+                                    <span>Appendices</span>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file-code text-neo-soft-pink mr-2"></i>
+                                    <span>Code Listings (If applicable)</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-images text-neo-soft-pink mr-2"></i>
+                                    <span>Additional Figures</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Academic Standards -->
+<section class="py-16 bg-neo-white">
+    <div class="soft-container">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl font-bold mb-4 text-neo-black">
+                Academic Standards We Follow
+            </h2>
+            <p class="text-neo-medium-gray max-w-2xl mx-auto">
+                Every project generated meets these strict academic standards to ensure quality and compliance.
+            </p>
+        </div>
+
+        <div class="soft-grid soft-grid-2 gap-8">
+            <!-- Writing Standards -->
+            <div class="soft-card">
+                <div class="mb-6">
+                    <div class="w-12 h-12 bg-neo-bg-blue soft-rounded mb-4 flex items-center justify-center">
+                        <i class="fas fa-pen-fancy text-neo-soft-blue"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2 text-neo-black">
+                        Writing Standards
+                    </h3>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-neo-soft-green mr-3 mt-1"></i>
+                        <div>
+                            <strong class="text-neo-black">Academic Tone:</strong>
+                            <p class="text-sm text-neo-medium-gray">Professional, formal language appropriate for university-level work</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-neo-soft-green mr-3 mt-1"></i>
+                        <div>
+                            <strong class="text-neo-black">Proper Grammar:</strong>
+                            <p class="text-sm text-neo-medium-gray">Correct grammar, spelling, and punctuation throughout</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-neo-soft-green mr-3 mt-1"></i>
+                        <div>
+                            <strong class="text-neo-black">Logical Flow:</strong>
+                            <p class="text-sm text-neo-medium-gray">Clear progression of ideas with smooth transitions</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-neo-soft-green mr-3 mt-1"></i>
+                        <div>
+                            <strong class="text-neo-black">Critical Analysis:</strong>
+                            <p class="text-sm text-neo-medium-gray">Thoughtful evaluation and synthesis of information</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Formatting Standards -->
+            <div class="soft-card">
+                <div class="mb-6">
+                    <div class="w-12 h-12 bg-neo-bg-purple soft-rounded mb-4 flex items-center justify-center">
+                        <i class="fas fa-align-left text-neo-soft-purple"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold mb-2 text-neo-black">
+                        Formatting Standards
+                    </h3>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-neo-soft-green mr-3 mt-1"></i>
+                        <div>
+                            <strong class="text-neo-black">APA 7th Edition:</strong>
+                            <p class="text-sm text-neo-medium-gray">Proper in-text citations and reference list formatting</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-neo-soft-green mr-3 mt-1"></i>
+                        <div>
+                            <strong class="text-neo-black">Typography:</strong>
+                            <p class="text-sm text-neo-medium-gray">Times New Roman, 12pt font, consistent throughout</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-neo-soft-green mr-3 mt-1"></i>
+                        <div>
+                            <strong class="text-neo-black">Spacing:</strong>
+                            <p class="text-sm text-neo-medium-gray">1.5 line spacing with proper margins (1 inch all sides)</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <i class="fas fa-check text-neo-soft-green mr-3 mt-1"></i>
+                        <div>
+                            <strong class="text-neo-black">Page Numbers:</strong>
+                            <p class="text-sm text-neo-medium-gray">Correct pagination and headers throughout</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quality Assurance -->
+<section class="py-16 bg-neo-bg-teal">
+    <div class="soft-container">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl font-bold mb-4 text-neo-black">
+                Quality Assurance Process
+            </h2>
+            <p class="text-neo-medium-gray max-w-2xl mx-auto">
+                Every project goes through multiple quality checks to ensure it meets the highest academic standards.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <div class="space-y-8">
+                <!-- Step 1 -->
+                <div class="flex items-start space-x-6">
+                    <div class="w-12 h-12 bg-neo-soft-teal text-white soft-rounded flex items-center justify-center font-bold flex-shrink-0">
+                        1
+                    </div>
+                    <div class="soft-card bg-neo-white flex-1">
+                        <h3 class="font-display text-lg font-semibold mb-2 text-neo-black">
+                            AI Content Generation
+                        </h3>
+                        <p class="text-neo-medium-gray">
+                            Our advanced AI analyzes your topic and generates original, relevant content following academic writing principles and your university's specific guidelines.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flex items-start space-x-6">
+                    <div class="w-12 h-12 bg-neo-soft-teal text-white soft-rounded flex items-center justify-center font-bold flex-shrink-0">
+                        2
+                    </div>
+                    <div class="soft-card bg-neo-white flex-1">
+                        <h3 class="font-display text-lg font-semibold mb-2 text-neo-black">
+                            Structure Validation
+                        </h3>
+                        <p class="text-neo-medium-gray">
+                            The system ensures proper chapter organization, logical flow, and compliance with your university's project structure requirements.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flex items-start space-x-6">
+                    <div class="w-12 h-12 bg-neo-soft-teal text-white soft-rounded flex items-center justify-center font-bold flex-shrink-0">
+                        3
+                    </div>
+                    <div class="soft-card bg-neo-white flex-1">
+                        <h3 class="font-display text-lg font-semibold mb-2 text-neo-black">
+                            Format Verification
+                        </h3>
+                        <p class="text-neo-medium-gray">
+                            Automatic formatting checks ensure APA compliance, proper citations, consistent typography, and correct document structure.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flex items-start space-x-6">
+                    <div class="w-12 h-12 bg-neo-soft-teal text-white soft-rounded flex items-center justify-center font-bold flex-shrink-0">
+                        4
+                    </div>
+                    <div class="soft-card bg-neo-white flex-1">
+                        <h3 class="font-display text-lg font-semibold mb-2 text-neo-black">
+                            Final Quality Check
+                        </h3>
+                        <p class="text-neo-medium-gray">
+                            A comprehensive review ensures originality, academic integrity, and readiness for submission to your institution.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Academic Integrity -->
+<section class="py-16 bg-neo-white">
+    <div class="soft-container">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl font-bold mb-4 text-neo-black">
+                Academic Integrity Commitment
+            </h2>
+            <p class="text-neo-medium-gray max-w-2xl mx-auto">
+                We take academic integrity seriously and have built safeguards to ensure ethical use of our platform.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto soft-grid soft-grid-2 gap-8">
+            <div class="soft-card soft-card-success">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-neo-bg-green soft-rounded mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-2xl text-neo-soft-green"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-neo-black">
+                        What We Guarantee
+                    </h3>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span>100% original content generation</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span>No plagiarism - each project is unique</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span>Proper citation and referencing</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span>Compliance with university policies</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span>Educational tool for learning</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="soft-card soft-card-warning">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-neo-bg-yellow soft-rounded mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-exclamation-triangle text-2xl text-neo-soft-yellow"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-neo-black">
+                        Your Responsibility
+                    </h3>
+                </div>
+                <ul class="space-y-3">
+                    <li class="flex items-center">
+                        <i class="fas fa-info-circle text-neo-soft-yellow mr-3"></i>
+                        <span>Use as a learning and reference tool</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-info-circle text-neo-soft-yellow mr-3"></i>
+                        <span>Review and understand the content</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-info-circle text-neo-soft-yellow mr-3"></i>
+                        <span>Follow your university's submission policies</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-info-circle text-neo-soft-yellow mr-3"></i>
+                        <span>Customize content to match your voice</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-info-circle text-neo-soft-yellow mr-3"></i>
+                        <span>Seek guidance from supervisors when needed</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="text-center mt-8">
+            <div class="soft-card bg-neo-bg-blue max-w-2xl mx-auto">
+                <p class="text-neo-black font-medium">
+                    <i class="fas fa-info-circle text-neo-soft-blue mr-2"></i>
+                    Our platform is designed to support your academic journey while maintaining the highest standards of integrity and educational value.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-neo-soft-blue text-neo-white">
+    <div class="soft-container text-center">
+        <h2 class="font-display text-3xl font-bold mb-4">
+            Ready to Create Your Academic Project?
+        </h2>
+        <p class="text-lg mb-8 max-w-2xl mx-auto opacity-90">
+            Now that you understand our academic standards, you're ready to generate your first high-quality project!
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('projects.generate') }}" class="soft-button bg-neo-white text-neo-soft-blue hover:bg-neo-light-gray text-lg px-8 py-4">
+                <i class="fas fa-rocket mr-2"></i>
+                Start Creating Now
+            </a>
+            {% else %}
+            <a href="{{ url_for('auth.signup') }}" class="soft-button bg-neo-white text-neo-soft-blue hover:bg-neo-light-gray text-lg px-8 py-4">
+                <i class="fas fa-user-plus mr-2"></i>
+                Sign Up Free
+            </a>
+            {% endif %}
+
+            <a href="{{ url_for('pricing') }}" class="soft-button border-2 border-neo-white text-neo-white hover:bg-neo-white hover:text-neo-soft-blue text-lg px-8 py-4">
+                <i class="fas fa-tag mr-2"></i>
+                View Pricing
+            </a>
+        </div>
+
+        <div class="mt-8 text-sm opacity-75">
+            <p>
+                <i class="fas fa-graduation-cap mr-1"></i>
+                University standards •
+                <i class="fas fa-shield-alt mr-1"></i>
+                Academic integrity •
+                <i class="fas fa-headset mr-1"></i>
+                Expert support
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Add smooth animations for

@@ -1,0 +1,595 @@
+{% extends "base.html" %} {% block title %}Pricing - ProjectWright{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section class="py-16 bg-neo-bg-blue">
+    <div class="subtle-pattern absolute inset-0 opacity-50"></div>
+
+    <!-- Gentle geometric elements -->
+    <div
+        class="absolute top-10 right-16 w-16 h-16 bg-neo-soft-pink soft-border soft-rounded opacity-60 animate-soft-float"
+    ></div>
+    <div
+        class="absolute bottom-20 left-20 w-12 h-12 bg-neo-soft-green soft-border soft-rounded rotate-soft-1 opacity-50"
+    ></div>
+
+    <div class="soft-container text-center relative z-10">
+        <h1
+            class="font-display text-4xl md:text-5xl font-bold mb-4 text-neo-black"
+        >
+            Student-Friendly Pricing
+        </h1>
+        <p class="text-lg text-neo-medium-gray max-w-2xl mx-auto mb-6">
+            Choose the perfect credit package for your academic journey. No
+            subscriptions, no hidden fees - just simple, transparent pricing.
+        </p>
+        <div class="soft-card bg-neo-white max-w-lg mx-auto">
+            <p class="text-neo-black font-medium">
+                <i class="fas fa-check-circle text-neo-soft-green mr-2"></i>
+                Pay only for what you use • University-grade quality • 24/7
+                support
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Cards -->
+<section class="py-16 bg-neo-white">
+    <div class="soft-container">
+        <div class="max-w-5xl mx-auto soft-grid soft-grid-3 gap-8">
+            <!-- Starter Pack -->
+            <div class="soft-card text-center">
+                <div class="mb-6">
+                    <h3
+                        class="font-display text-2xl font-bold mb-2 text-neo-black"
+                    >
+                        Standard
+                    </h3>
+                    <div class="text-4xl font-bold text-neo-soft-blue mb-2">
+                        ₵200
+                    </div>
+                    <p class="text-neo-medium-gray">
+                        Perfect for single project
+                    </p>
+                </div>
+
+                <div class="bg-neo-bg-blue soft-rounded p-4 mb-6">
+                    <div class="text-2xl font-bold text-neo-black">
+                        1 Project
+                    </div>
+                    <p class="text-sm text-neo-medium-gray">₵200 per project</p>
+                </div>
+
+                <ul class="space-y-3 text-left mb-8">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black"
+                            >Complete project generation</span
+                        >
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black"
+                            >Word document download</span
+                        >
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">Email support</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">Basic templates</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">APA formatting</span>
+                    </li>
+                </ul>
+
+                <a
+                    href="{{ url_for('payments.buy_credits') }}"
+                    class="soft-button soft-button-secondary w-full"
+                >
+                    <i class="fas fa-shopping-cart mr-2"></i>Get Started
+                </a>
+            </div>
+
+            <!-- Student Pack (Most Popular) -->
+            <div
+                class="soft-card text-center border-2 border-neo-soft-blue relative"
+            >
+                <div
+                    class="absolute -top-3 left-1/2 transform -translate-x-1/2"
+                >
+                    <span class="soft-badge soft-badge-primary"
+                        >Most Popular</span
+                    >
+                </div>
+
+                <div class="mb-6 pt-2">
+                    <h3
+                        class="font-display text-2xl font-bold mb-2 text-neo-black"
+                    >
+                        Premium
+                    </h3>
+                    <div class="text-4xl font-bold text-neo-soft-blue mb-2">
+                        ₵500
+                    </div>
+                    <p class="text-neo-medium-gray">Best value for students</p>
+                </div>
+
+                <div class="bg-neo-bg-blue soft-rounded p-4 mb-6">
+                    <div class="text-2xl font-bold text-neo-black">
+                        3 Projects
+                    </div>
+                    <p class="text-sm text-neo-medium-gray">₵167 per project</p>
+                    <div class="mt-2">
+                        <span class="soft-badge soft-badge-success"
+                            >Save ₵100!</span
+                        >
+                    </div>
+                </div>
+
+                <ul class="space-y-3 text-left mb-8">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black"
+                            >Everything in Standard</span
+                        >
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">Priority support</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">Advanced templates</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">Project revisions</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">17% savings</span>
+                    </li>
+                </ul>
+
+                <a
+                    href="{{ url_for('payments.buy_credits') }}"
+                    class="soft-button soft-button-primary w-full"
+                >
+                    <i class="fas fa-star mr-2"></i>Choose This Plan
+                </a>
+            </div>
+
+            <!-- Pro Pack -->
+            <div class="soft-card text-center">
+                <div class="mb-6">
+                    <h3
+                        class="font-display text-2xl font-bold mb-2 text-neo-black"
+                    >
+                        Professional
+                    </h3>
+                    <div class="text-4xl font-bold text-neo-soft-blue mb-2">
+                        ₵900
+                    </div>
+                    <p class="text-neo-medium-gray">Maximum savings</p>
+                </div>
+
+                <div class="bg-neo-bg-green soft-rounded p-4 mb-6">
+                    <div class="text-2xl font-bold text-neo-black">
+                        6 Projects
+                    </div>
+                    <p class="text-sm text-neo-medium-gray">₵150 per project</p>
+                    <div class="mt-2">
+                        <span class="soft-badge soft-badge-success"
+                            >Save ₵300!</span
+                        >
+                    </div>
+                </div>
+
+                <ul class="space-y-3 text-left mb-8">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black"
+                            >Everything in Premium</span
+                        >
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">Unlimited revisions</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">24/7 premium support</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">Premium templates</span>
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-neo-soft-green mr-3"></i>
+                        <span class="text-neo-black">Custom formatting</span>
+                    </li>
+                </ul>
+
+                <a
+                    href="{{ url_for('payments.buy_credits') }}"
+                    class="soft-button soft-button-success w-full"
+                >
+                    <i class="fas fa-rocket mr-2"></i>Get Professional
+                </a>
+            </div>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="text-center mt-12">
+            <p class="text-neo-medium-gray mb-6">
+                Trusted by students across Ghana
+            </p>
+            <div class="flex justify-center items-center space-x-8 flex-wrap">
+                <div class="flex items-center space-x-2 text-neo-medium-gray">
+                    <i class="fas fa-shield-alt text-neo-soft-green"></i>
+                    <span>Secure Payments</span>
+                </div>
+                <div class="flex items-center space-x-2 text-neo-medium-gray">
+                    <i class="fas fa-clock text-neo-soft-blue"></i>
+                    <span>Instant Delivery</span>
+                </div>
+                <div class="flex items-center space-x-2 text-neo-medium-gray">
+                    <i class="fas fa-graduation-cap text-neo-soft-purple"></i>
+                    <span>University Standards</span>
+                </div>
+                <div class="flex items-center space-x-2 text-neo-medium-gray">
+                    <i class="fas fa-headset text-neo-soft-teal"></i>
+                    <span>24/7 Support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Comparison -->
+<section class="py-16 bg-neo-light-gray">
+    <div class="soft-container">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl font-bold mb-4 text-neo-black">
+                Compare All Features
+            </h2>
+            <p class="text-neo-medium-gray max-w-2xl mx-auto">
+                See what's included in each package to make the best choice for
+                your academic needs.
+            </p>
+        </div>
+
+        <div class="soft-card overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="soft-table">
+                    <thead>
+                        <tr>
+                            <th class="text-left">Feature</th>
+                            <th class="text-center">Starter</th>
+                            <th class="text-center">Student</th>
+                            <th class="text-center">Pro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-medium">Number of Projects</td>
+                            <td class="text-center">5</td>
+                            <td class="text-center">15</td>
+                            <td class="text-center">40</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">APA Formatting</td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Word Document Export</td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Email Support</td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Priority Support</td>
+                            <td class="text-center">-</td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Custom Formatting</td>
+                            <td class="text-center">-</td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Project Revisions</td>
+                            <td class="text-center">1</td>
+                            <td class="text-center">3</td>
+                            <td class="text-center">Unlimited</td>
+                        </tr>
+                        <tr>
+                            <td class="font-medium">Personal Consultant</td>
+                            <td class="text-center">-</td>
+                            <td class="text-center">-</td>
+                            <td class="text-center">
+                                <i class="fas fa-check text-neo-soft-green"></i>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-16 bg-neo-white">
+    <div class="soft-container">
+        <div class="text-center mb-12">
+            <h2 class="font-display text-3xl font-bold mb-4 text-neo-black">
+                Frequently Asked Questions
+            </h2>
+            <p class="text-neo-medium-gray max-w-2xl mx-auto">
+                Got questions? We've got answers. Here are the most common
+                questions students ask.
+            </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-6">
+            <div class="soft-card">
+                <details class="group">
+                    <summary
+                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                    >
+                        <span>How do credits work?</span>
+                        <i
+                            class="fas fa-chevron-down group-open:rotate-180 transition-transform"
+                        ></i>
+                    </summary>
+                    <div class="mt-4 text-neo-medium-gray">
+                        <p>
+                            Each project costs 1 credit. Credits don't expire
+                            and can be used anytime. When you purchase a
+                            package, credits are added to your account
+                            immediately.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="soft-card">
+                <details class="group">
+                    <summary
+                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                    >
+                        <span>Are the projects plagiarism-free?</span>
+                        <i
+                            class="fas fa-chevron-down group-open:rotate-180 transition-transform"
+                        ></i>
+                    </summary>
+                    <div class="mt-4 text-neo-medium-gray">
+                        <p>
+                            Yes! Every project is uniquely generated by our AI
+                            system. No two projects are the same, ensuring 100%
+                            original content for your academic work.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="soft-card">
+                <details class="group">
+                    <summary
+                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                    >
+                        <span>Do projects follow university guidelines?</span>
+                        <i
+                            class="fas fa-chevron-down group-open:rotate-180 transition-transform"
+                        ></i>
+                    </summary>
+                    <div class="mt-4 text-neo-medium-gray">
+                        <p>
+                            Absolutely! Our system is trained on AAMUSTED ITPDLL
+                            guidelines and follows proper APA 7th edition
+                            formatting. Projects are university-ready upon
+                            generation.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="soft-card">
+                <details class="group">
+                    <summary
+                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                    >
+                        <span>Can I get revisions if needed?</span>
+                        <i
+                            class="fas fa-chevron-down group-open:rotate-180 transition-transform"
+                        ></i>
+                    </summary>
+                    <div class="mt-4 text-neo-medium-gray">
+                        <p>
+                            Yes! Starter pack includes 1 revision, Student pack
+                            includes 3 revisions, and Pro pack includes
+                            unlimited revisions. Just submit your feedback and
+                            we'll adjust accordingly.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="soft-card">
+                <details class="group">
+                    <summary
+                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                    >
+                        <span>What payment methods do you accept?</span>
+                        <i
+                            class="fas fa-chevron-down group-open:rotate-180 transition-transform"
+                        ></i>
+                    </summary>
+                    <div class="mt-4 text-neo-medium-gray">
+                        <p>
+                            We accept Mobile Money (MTN, Vodafone, AirtelTigo)
+                            and all major debit/credit cards through our secure
+                            Paystack integration.
+                        </p>
+                    </div>
+                </details>
+            </div>
+
+            <div class="soft-card">
+                <details class="group">
+                    <summary
+                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                    >
+                        <span>How long does project generation take?</span>
+                        <i
+                            class="fas fa-chevron-down group-open:rotate-180 transition-transform"
+                        ></i>
+                    </summary>
+                    <div class="mt-4 text-neo-medium-gray">
+                        <p>
+                            Most projects are ready within 5-10 minutes. Complex
+                            projects may take up to 30 minutes. You'll receive
+                            email notifications when your project is ready.
+                        </p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-16 bg-neo-soft-blue text-neo-white">
+    <div class="soft-container text-center">
+        <h2 class="font-display text-3xl font-bold mb-4">
+            Ready to Start Your Academic Journey?
+        </h2>
+        <p class="text-lg mb-8 max-w-2xl mx-auto opacity-90">
+            Join thousands of students who are already creating amazing projects
+            with ProjectWright. Choose your plan and get started today!
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            {% if current_user.is_authenticated %}
+            <a
+                href="{{ url_for('projects.generate') }}"
+                class="soft-button bg-neo-white text-neo-soft-blue hover:bg-neo-light-gray text-lg px-8 py-4"
+            >
+                <i class="fas fa-magic mr-2"></i>Start Creating Now
+            </a>
+            {% else %}
+            <a
+                href="{{ url_for('auth.signup') }}"
+                class="soft-button bg-neo-white text-neo-soft-blue hover:bg-neo-light-gray text-lg px-8 py-4"
+            >
+                <i class="fas fa-user-plus mr-2"></i>Sign Up Free
+            </a>
+            {% endif %}
+
+            <a
+                href="{{ url_for('guidelines') }}"
+                class="soft-button border-2 border-neo-white text-neo-white hover:bg-neo-white hover:text-neo-soft-blue text-lg px-8 py-4"
+            >
+                <i class="fas fa-info-circle mr-2"></i>Learn More
+            </a>
+        </div>
+
+        <div class="mt-8 text-sm opacity-75">
+            <p>
+                <i class="fas fa-shield-alt mr-1"></i>
+                Secure payments •
+                <i class="fas fa-clock mr-1"></i>
+                Instant access •
+                <i class="fas fa-headset mr-1"></i>
+                24/7 support
+            </p>
+        </div>
+    </div>
+</section>
+
+{% endblock %} {% block extra_scripts %}
+<script>
+    // Add smooth animations
+    document.addEventListener("DOMContentLoaded", function () {
+        // Animate pricing cards
+        const pricingCards = document.querySelectorAll(".soft-card");
+        pricingCards.forEach((card, index) => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(30px)";
+
+            setTimeout(() => {
+                card.style.transition = "all 0.4s ease";
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+            }, index * 100);
+        });
+
+        // Highlight most popular package
+        const popularCard = document.querySelector(".border-neo-soft-blue");
+        if (popularCard) {
+            popularCard.addEventListener("mouseenter", function () {
+                this.style.transform = "scale(1.02)";
+            });
+
+            popularCard.addEventListener("mouseleave", function () {
+                this.style.transform = "scale(1)";
+            });
+        }
+
+        // Add click tracking for pricing buttons
+        const pricingButtons = document.querySelectorAll(
+            '[href*="buy_credits"]',
+        );
+        pricingButtons.forEach((button) => {
+            button.addEventListener("click", function () {
+                const packageName =
+                    this.closest(".soft-card").querySelector("h3").textContent;
+                console.log(`Pricing package clicked: ${packageName}`);
+
+                // You can add analytics tracking here
+                // gtag('event', 'click', { 'event_category': 'pricing', 'event_label': packageName });
+            });
+        });
+    });
+</script>
+{% endblock %}

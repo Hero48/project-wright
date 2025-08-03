@@ -1,0 +1,54 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' width='60' height='60'>
+  <defs>
+    <!-- Colorful gradient for wright part -->
+    <linearGradient id='compactWrightGrad' x1='0%' y1='0%' x2='100%' y2='100%'>
+      <stop offset='0%' style='stop-color:#ff6b6b;stop-opacity:1' />
+      <stop offset='33%' style='stop-color:#4ecdc4;stop-opacity:1' />
+      <stop offset='66%' style='stop-color:#45b7d1;stop-opacity:1' />
+      <stop offset='100%' style='stop-color:#feca57;stop-opacity:1' />
+    </linearGradient>
+
+    <!-- Drop shadow -->
+    <filter id='compactShadow' x='-20%' y='-20%' width='140%' height='140%'>
+      <feDropShadow dx='2' dy='2' stdDeviation='0' flood-color='#000000'/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x='0' y='0' width='60' height='60' fill='#f8f9fa'/>
+
+  <!-- Main container with thick brutalist border -->
+  <rect x='5' y='5' width='50' height='50' fill='#ffffff' stroke='#000000' stroke-width='3'/>
+
+  <!-- Decorative corner elements -->
+  <rect x='0' y='0' width='8' height='8' fill='#000000'/>
+  <rect x='52' y='52' width='8' height='8' fill='#feca57'/>
+
+  <!-- Side accent bars -->
+  <rect x='0' y='20' width='5' height='20' fill='#ff6b6b'/>
+  <rect x='55' y='15' width='5' height='18' fill='#4ecdc4'/>
+
+  <!-- Large "P" for project - plain color -->
+  <text x='12' y='35'
+        font-family='Arial Black, Arial, sans-serif'
+        font-size='20'
+        font-weight='900'
+        fill='#2c3e50'
+        filter='url(#compactShadow)'>P</text>
+
+  <!-- Large "W" for wright - colorful -->
+  <text x='32' y='35'
+        font-family='Arial Black, Arial, sans-serif'
+        font-size='20'
+        font-weight='900'
+        fill='url(#compactWrightGrad)'
+        filter='url(#compactShadow)'>W</text>
+
+  <!-- Decorative underline elements -->
+  <rect x='10' y='40' width='12' height='2' fill='#2c3e50'/>
+  <rect x='30' y='40' width='15' height='2' fill='url(#compactWrightGrad)'/>
+
+  <!-- Small geometric accents -->
+  <circle cx='15' cy='15' r='2' fill='#4ecdc4'/>
+  <rect x='40' y='10' width='4' height='4' fill='#ff6b6b' transform='rotate(45 42 12)'/>
+</svg>

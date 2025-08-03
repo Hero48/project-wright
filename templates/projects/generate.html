@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Project - ProjectWright{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    <!-- Header -->
+    <div class="text-center mb-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">Generate New Project</h1>
+        <p class="text-gray-600">Create a high-quality academic project following university guidelines</p>
+
+        <!-- Credits Display -->
+        <div class="mt-4 inline-flex items-center bg-blue-50 text-blue-700 px-4 py-2 rounded-full">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"></path>
+            </svg>
+            Available Credits: <span class="font-semibold ml-1">{{ credits }}</span>
+        </div>
+    </div>
+
+    <!-- Project Generation Form -->
+    <div class="bg-white shadow-lg rounded-lg p-8">
+        <form method="POST" action="{{ url_for('projects.generate') }}" class="space-y-6">
+            <!-- Project Topic -->
+            <div>
+                <label for="topic" class="block text-sm font-medium text-gray-700 mb-2">
+                    Project Topic *
+                </label>
+                <input type="text" id="topic" name="topic" required
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                       placeholder="e.g., Machine Learning Applications in Healthcare"
+                       value="{{ request.form.topic or '' }}">
+                <p class="mt-1 text-sm text-gray-500">Enter a clear, specific topic for your project</p>
+            </div>
+
+            <!-- Student Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="student_name" class="block text-sm font-medium text-gray-700 mb-2">
+                        Student Name *
+                    </label>
+                    <input type="text" id="student_name" name="student_name" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="Your full name"
+                           value="{{ request.form.student_name or '' }}">
+                </div>
+
+                <div>
+                    <label for="school" class="block text-sm font-medium text-gray-700 mb-2">
+                        School/Department *
+                    </label>
+                    <input type="text" id="school" name="school" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="e.g., School of Computer Science"
+                           value="{{ request.form.school or '' }}">
+                </div>
+            </div>
+
+            <!-- Academic Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">
+                        Subject Area *
+                    </label>
+                    <input type="text" id="subject" name="subject" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="e.g., Information Technology"
+                           value="{{ request.form.subject or '' }}">
+                </div>
+
+                <div>
+                    <label for="supervisor_name" class="block text-sm font-medium text-gray-700 mb-2">
+                        Supervisor Name *
+                    </label>
+                    <input type="text" id="supervisor_name" name="supervisor_name" required
+                           class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                           placeholder="Dr. John Smith"
+                           value="{{ request.form.supervisor_name or '' }}">
+                </div>
+            </div>
+
+            <!-- Program Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="degree_type" class="block text-sm font-medium text-gray-700 mb-2">
+                        Degree Type *
+                    </label>
+                    <select id="degree_type" name="degree_type" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Select degree type</option>
+                        <option value="Bachelor of Science" {{ 'selected' if request.form.degree_type == 'Bachelor of Science' }}>Bachelor of Science</option>
+                        <option value="Bachelor of Arts" {{ 'selected' if request.form.degree_type == 'Bachelor of Arts' }}>Bachelor of Arts</option>
+                        <option value="Bachelor of Technology" {{ 'selected' if request.form.degree_type == 'Bachelor of Technology' }}>Bachelor of Technology</option>
+                        <option value="Master of Science" {{ 'selected' if request.form.degree_type == 'Master of Science' }}>Master of Science</option>
+                        <option value="Master of Arts" {{ 'selected' if request.form.degree_type == 'Master of Arts' }}>Master of Arts</option>
+                        <option value="Master of Technology" {{ 'selected' if request.form.degree_type == 'Master of Technology' }}>Master of Technology</option>
+                        <option value="Diploma" {{ 'selected' if request.form.degree_type == 'Diploma' }}>Diploma</option>
+                        <option value="Certificate" {{ 'selected' if request.form.degree_type == 'Certificate' }}>Certificate</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="research_type" class="block text-sm font-medium text-gray-700 mb-2">
+                        Research Type *
+                    </label>
+                    <select id="research_type" name="research_type" required
+                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Select research type</option>
+                        <option value="Quantitative" {{ 'selected' if request.form.research_type == 'Quantitative' }}>Quantitative Research</option>
+                        <option value="Qualitative" {{ 'selected' if request.form.research_type == 'Qualitative' }}>Qualitative Research</option>
+                        <option value="Mixed Methods" {{ 'selected' if request.form.research_type == 'Mixed Methods' }}>Mixed Methods</option>
+                        <option value="Case Study" {{ 'selected' if request.form.research_type == 'Case Study' }}>Case Study</option>
+                        <option value="Experimental" {{ 'selected' if request.form.research_type == 'Experimental' }}>Experimental</option>
+                        <option value="Theoretical" {{ 'selected' if request.form.research_type == 'Theoretical' }}>Theoretical</option>
+                        <option value="Literature Review" {{ 'selected' if request.form.research_type == 'Literature Review' }}>Literature Review</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Additional Instructions -->
+            <div>
+                <label for="additional_instructions" class="block text-sm font-medium text-gray-700 mb-2">
+                    Additional Instructions (Optional)
+                </label>
+                <textarea id="additional_instructions" name="additional_instructions" rows="4"
+                          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                          placeholder="Any specific requirements, formatting preferences, or additional details...">{{ request.form.additional_instructions or '' }}</textarea>
+                <p class="mt-1 text-sm text-gray-500">Provide any specific requirements or guidelines for your project</p>
+            </div>
+
+            <!-- Cost Information -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <div class="flex items-start">
+                    <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+                    </svg>
+                    <div>
+                        <h3 class="text-sm font-medium text-blue-800">Project Generation Cost</h3>
+                        <div class="mt-1 text-sm text-blue-700">
+                            <p>• Initial project setup: <strong>1 credit</strong></p>
+                            <p>• Each chapter generation: <strong>1 credit per chapter</strong></p>
+                            <p>• Complete project (8 chapters): <strong>~8-10 credits total</strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                <button type="submit"
+                        class="flex-1 bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200 font-medium">
+                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                    </svg>
+                    Generate Project (1 Credit)
+                </button>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="flex-1 sm:flex-initial bg-gray-600 text-white px-6 py-3 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition duration-200 font-medium text-center">
+                    Cancel
+                </a>
+            </div>
+
+            <!-- Low Credits Warning -->
+            {% if credits < 10 %}
+            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                <div class="flex items-start">
+                    <svg class="w-5 h-5 text-yellow-600 mt-0.5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                    <div>
+                        <h3 class="text-sm font-medium text-yellow-800">Low Credits Warning</h3>
+                        <p class="mt-1 text-sm text-yellow-700">
+                            You have {{ credits }} credits remaining. Consider purchasing more credits to complete a full project.
+                            <a href="{{ url_for('payments.buy_credits') }}" class="font-medium underline hover:no-underline">
+                                Buy Credits
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- Guidelines -->
+    <div class="mt-8 bg-gray-50 rounded-lg p-6">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">📋 Generation Guidelines</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-600">
+            <div>
+                <h3 class="font-medium text-gray-800 mb-2">What You'll Get:</h3>
+                <ul class="space-y-1">
+                    <li>• Complete project structure</li>
+                    <li>• Academic formatting</li>
+                    <li>• Literature review</li>
+                    <li>• Methodology section</li>
+                    <li>• Data analysis</li>
+                    <li>• Conclusions and recommendations</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-medium text-gray-800 mb-2">Tips for Best Results:</h3>
+                <ul class="space-y-1">
+                    <li>• Be specific with your topic</li>
+                    <li>• Provide clear additional instructions</li>
+                    <li>• Choose appropriate research type</li>
+                    <li>• Review generated content carefully</li>
+                    <li>• Use correction feature if needed</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Form validation
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('form');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    form.addEventListener('submit', function(e) {
+        // Disable submit button to prevent double submission
+        submitButton.disabled = true;
+        submitButton.innerHTML = `
+            <svg class="w-5 h-5 inline mr-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            Generating Project...
+        `;
+
+        // Re-enable after 5 seconds in case of issues
+        setTimeout(() => {
+            submitButton.disabled = false;
+            submitButton.innerHTML = `
+                <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                </svg>
+                Generate Project (1 Credit)
+            `;
+        }, 5000);
+    });
+
+    // Auto-save form data to localStorage
+    const formElements = form.querySelectorAll('input, select, textarea');
+    formElements.forEach(element => {
+        // Load saved data
+        const savedValue = localStorage.getItem(`project_form_${element.name}`);
+        if (savedValue && !element.value) {
+            element.value = savedValue;
+        }
+
+        // Save data on change
+        element.addEventListener('change', function() {
+            localStorage.setItem(`project_form_${element.name}`, element.value);
+        });
+    });
+
+    // Clear saved data on successful submission
+    form.addEventListener('submit', function() {
+        formElements.forEach(element => {
+            localStorage.removeItem(`project_form_${element.name}`);
+        });
+    });
+});
+</script>
+{% endblock %}

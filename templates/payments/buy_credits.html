@@ -1,0 +1,413 @@
+{% extends "base.html" %} {% block title %}Buy Credits - Project Generator{%
+endblock %} {% block content %}
+<div class="min-h-screen bg-gray-50 py-12">
+    <div class="container mx-auto px-4">
+        <!-- Header Section -->
+        <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">Buy Credits</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                Purchase credits to generate high-quality academic projects.
+                Each credit generates one complete project.
+            </p>
+        </div>
+
+        <!-- Current Credits Display -->
+        <div class="max-w-md mx-auto mb-12">
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <h2 class="text-lg font-semibold text-gray-900 mb-2">
+                    Current Balance
+                </h2>
+                <div class="text-3xl font-bold text-blue-600 mb-2">
+                    {{ current_credits }}
+                </div>
+                <p class="text-sm text-gray-500">Available Credits</p>
+            </div>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %}
+        <div class="max-w-4xl mx-auto mb-8">
+            {% for category, message in messages %}
+            <div
+                class="alert {% if category == 'error' %}alert-error{% elif category == 'success' %}alert-success{% elif category == 'warning' %}alert-warning{% else %}alert-info{% endif %}"
+            >
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %} {% endwith %}
+
+        <!-- Credit Plans -->
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-{{ plans|length }} gap-8">
+                {% for plan in plans %} {% set individual_price = 200 %} {% set
+                total_individual_cost = plan.credits * individual_price %} {%
+                set savings = total_individual_cost - plan.get_price_in_cedis()
+                %} {% set savings_percentage = ((savings /
+                total_individual_cost) * 100) | round(0) %}
+
+                <div
+                    class="bg-white border{% if plan.is_popular %}-2 border-blue-500{% else %} border-gray-200{% endif %} rounded-lg shadow-{% if plan.is_popular %}lg{% else %}md{% endif %} p-8 relative{% if plan.is_popular %} transform scale-105{% endif %}"
+                >
+                    {% if plan.is_popular %}
+                    <div
+                        class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+                    >
+                        <span
+                            class="bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-medium"
+                        >
+                            Most Popular
+                        </span>
+                    </div>
+                    {% endif %}
+
+                    <div class="text-center mb-6">
+                        <h3 class="text-2xl font-semibold text-gray-900 mb-2">
+                            {{ plan.name }}
+                        </h3>
+                        <div class="mb-4">
+                            <span class="text-4xl font-bold text-gray-900"
+                                >{{ plan.credits }}</span
+                            >
+                            <span class="text-gray-600 ml-2"
+                                >Token{{ 's' if plan.credits != 1 else ''
+                                }}</span
+                            >
+                        </div>
+                        <div class="mb-4">
+                            <span class="text-3xl font-bold text-blue-600"
+                                >₵{{ "%.0f"|format(plan.get_price_in_cedis())
+                                }}</span
+                            >
+                            {% if savings > 0 %}
+                            <span
+                                class="text-sm text-green-600 block font-semibold"
+                            >
+                                Save ₵{{ "%.0f"|format(savings) }}!
+                            </span>
+                            {% endif %}
+                        </div>
+                        <p class="text-sm text-gray-500">
+                            ₵{{ "%.0f"|format(plan.get_price_in_cedis() /
+                            plan.credits) }} per token {% if savings > 0 %}
+                            <span class="text-green-600 font-medium"
+                                >({{ savings_percentage }}% off)</span
+                            >
+                            {% endif %}
+                        </p>
+                    </div>
+
+                    <!-- Plan Benefits -->
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm">
+                                {{ plan.credits }} Complete Project{{ 's' if
+                                plan.credits != 1 else '' }}
+                            </span>
+                        </li>
+
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Word Document Download</span
+                            >
+                        </li>
+
+                        {% if plan.name == 'Standard' %}
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Email Support</span
+                            >
+                        </li>
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Basic Templates</span
+                            >
+                        </li>
+                        {% endif %} {% if plan.name == 'Premium' %}
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Priority Support</span
+                            >
+                        </li>
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Advanced Templates</span
+                            >
+                        </li>
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Project Revisions</span
+                            >
+                        </li>
+                        {% endif %} {% if plan.name == 'Professional' %}
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >24/7 Premium Support</span
+                            >
+                        </li>
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Premium Templates</span
+                            >
+                        </li>
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Unlimited Revisions</span
+                            >
+                        </li>
+                        <li class="flex items-center">
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-gray-700 text-sm"
+                                >Custom Formatting</span
+                            >
+                        </li>
+                        {% endif %} {% if savings > 0 %}
+                        <li
+                            class="flex items-center bg-green-50 p-2 rounded-lg"
+                        >
+                            <svg
+                                class="w-5 h-5 text-green-500 mr-3"
+                                fill="currentColor"
+                                viewBox="0 0 20 20"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z"
+                                    clip-rule="evenodd"
+                                ></path>
+                            </svg>
+                            <span class="text-green-700 text-sm font-semibold">
+                                💰 You save ₵{{ "%.0f"|format(savings) }} with
+                                this plan!
+                            </span>
+                        </li>
+                        {% endif %}
+                    </ul>
+
+                    <!-- Purchase Button -->
+                    <form
+                        method="POST"
+                        action="{{ url_for('payments.initialize_payment') }}"
+                        class="w-full"
+                    >
+                        <input
+                            type="hidden"
+                            name="plan_id"
+                            value="{{ plan.id }}"
+                        />
+                        <button
+                            type="submit"
+                            class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-medium hover:bg-blue-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                        >
+                            Buy {{ plan.name }} Plan
+                        </button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Value Proposition Section -->
+        <div class="max-w-4xl mx-auto mt-16">
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-2xl font-bold text-gray-900 text-center mb-6">
+                    Why Choose Higher Plans?
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-4">
+                        <div class="text-3xl mb-2">💰</div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                            Save Money
+                        </h3>
+                        <p class="text-gray-600 text-sm">
+                            Premium plan saves you ₵100, Professional plan saves
+                            you ₵300 compared to buying individual tokens.
+                        </p>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-3xl mb-2">⚡</div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                            Better Features
+                        </h3>
+                        <p class="text-gray-600 text-sm">
+                            Higher plans include priority support, advanced
+                            templates, and unlimited revisions.
+                        </p>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-3xl mb-2">🎯</div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                            More Projects
+                        </h3>
+                        <p class="text-gray-600 text-sm">
+                            Generate multiple projects for all your courses and
+                            academic needs with bulk savings.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="max-w-4xl mx-auto mt-12">
+            <div class="bg-white rounded-lg shadow-md p-8">
+                <h2 class="text-2xl font-bold text-gray-900 text-center mb-6">
+                    Frequently Asked Questions
+                </h2>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                            Do credits expire?
+                        </h3>
+                        <p class="text-gray-600">
+                            No, your credits never expire. Use them whenever you
+                            need to generate projects.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                            Can I upgrade my plan later?
+                        </h3>
+                        <p class="text-gray-600">
+                            Yes, you can purchase additional credits at any
+                            time. All credits are added to your account balance.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                            What payment methods do you accept?
+                        </h3>
+                        <p class="text-gray-600">
+                            We accept all major payment methods through our
+                            secure payment processor, including mobile money and
+                            bank cards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

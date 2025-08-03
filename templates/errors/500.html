@@ -1,0 +1,129 @@
+{% extends "base.html" %} {% block title %}Server Error - Project Generator{%
+endblock %} {% block content %}
+<div class="min-h-screen flex flex-col justify-center items-center bg-gray-50">
+    <div class="text-center max-w-md mx-auto p-8">
+        <!-- 500 Icon -->
+        <div class="mb-8">
+            <div
+                class="inline-flex items-center justify-center w-24 h-24 bg-red-100 rounded-full mb-4"
+            >
+                <svg
+                    class="w-12 h-12 text-red-600"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2"
+                        d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    ></path>
+                </svg>
+            </div>
+            <h1 class="text-6xl font-bold text-gray-800 mb-4">500</h1>
+            <h2 class="text-2xl font-semibold text-gray-700 mb-4">
+                Internal Server Error
+            </h2>
+        </div>
+
+        <!-- Error Message -->
+        <div class="mb-8">
+            <p class="text-gray-600 mb-4">
+                Oops! Something went wrong on our end. We're working to fix this
+                issue.
+            </p>
+            <p class="text-sm text-gray-500">
+                Please try again in a few moments. If the problem persists,
+                please contact support.
+            </p>
+        </div>
+
+        <!-- Navigation Options -->
+        <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a
+                    href="{{ url_for('index') }}"
+                    class="inline-flex items-center px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors duration-200"
+                >
+                    <svg
+                        class="w-5 h-5 mr-2"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+                        ></path>
+                    </svg>
+                    Go Home
+                </a>
+
+                {% if current_user.is_authenticated %}
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="inline-flex items-center px-6 py-3 bg-gray-600 text-white font-medium rounded-lg hover:bg-gray-700 transition-colors duration-200"
+                >
+                    <svg
+                        class="w-5 h-5 mr-2"
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+                        ></path>
+                    </svg>
+                    Dashboard
+                </a>
+                {% endif %}
+            </div>
+
+            <button
+                onclick="location.reload()"
+                class="text-blue-600 hover:text-blue-800 font-medium transition-colors duration-200"
+            >
+                ↻ Try Again
+            </button>
+        </div>
+
+        <!-- Additional Help -->
+        <div class="mt-8 pt-8 border-t border-gray-200">
+            <p class="text-sm text-gray-500 mb-2">What can you do?</p>
+            <div class="text-sm text-gray-600 space-y-2">
+                <p>• Try refreshing the page</p>
+                <p>• Check your internet connection</p>
+                <p>• Wait a few minutes and try again</p>
+            </div>
+
+            <div class="mt-4 flex justify-center space-x-4 text-sm">
+                {% if current_user.is_authenticated %}
+                <a
+                    href="{{ url_for('projects.history') }}"
+                    class="text-blue-600 hover:text-blue-800"
+                    >Project History</a
+                >
+                {% else %}
+                <a
+                    href="{{ url_for('auth.login') }}"
+                    class="text-blue-600 hover:text-blue-800"
+                    >Login</a
+                >
+                <a
+                    href="{{ url_for('auth.signup') }}"
+                    class="text-blue-600 hover:text-blue-800"
+                    >Register</a
+                >
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
