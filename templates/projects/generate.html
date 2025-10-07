@@ -3,264 +3,456 @@
 {% block title %}Generate Project - ProjectWright{% endblock %}
 
 {% block content %}
-<div class="container mx-auto px-4 py-8 max-w-4xl">
-    <!-- Header -->
-    <div class="text-center mb-8">
-        <h1 class="text-3xl font-bold text-gray-900 mb-2">Generate New Project</h1>
-        <p class="text-gray-600">Create a high-quality academic project following university guidelines</p>
+<div class="min-h-screen bg-gradient-to-br from-neo-bg-blue to-neo-bg-purple py-12 brutal-pattern-diagonal">
+    <div class="soft-container max-w-5xl">
+        <!-- Header -->
+        <div class="text-center mb-12 animate-fade-in">
+            <div class="inline-flex items-center justify-center w-20 h-20 bg-neo-soft-blue brutal-effect mb-6 brutal-shape-square">
+                <i class="fas fa-magic text-white text-2xl"></i>
+            </div>
+            
+            <h1 class="font-display text-4xl md:text-5xl font-bold text-neo-black mb-4">
+                Create Your <span class="brutal-highlight">Project</span>
+            </h1>
+            <p class="text-neo-medium-gray text-lg mb-6 max-w-2xl mx-auto font-bold">
+                Generate a <span class="brutal-highlight bg-neo-soft-green text-neo-black">high-quality</span> academic project following university guidelines with our AI-powered system
+            </p>
 
-        <!-- Credits Display -->
-        <div class="mt-4 inline-flex items-center bg-blue-50 text-blue-700 px-4 py-2 rounded-full">
-            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"></path>
-            </svg>
-            Available Credits: <span class="font-semibold ml-1">{{ credits }}</span>
+            <!-- Credits Display -->
+            <div class="soft-card brutal-effect bg-neo-white inline-flex items-center px-6 py-3 brutal-shape-triangle">
+                <i class="fas fa-coins text-neo-soft-blue text-lg mr-3"></i>
+                <span class="font-display font-bold text-neo-black">
+                    Available Credits: <span class="brutal-highlight bg-neo-soft-blue text-neo-white">{{ credits }}</span>
+                </span>
+            </div>
         </div>
-    </div>
 
-    <!-- Project Generation Form -->
-    <div class="bg-white shadow-lg rounded-lg p-8">
-        <form method="POST" action="{{ url_for('projects.generate') }}" class="space-y-6">
-            <!-- Project Topic -->
-            <div>
-                <label for="topic" class="block text-sm font-medium text-gray-700 mb-2">
-                    Project Topic *
-                </label>
-                <input type="text" id="topic" name="topic" required
-                       class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                       placeholder="e.g., Machine Learning Applications in Healthcare"
-                       value="{{ request.form.topic or '' }}">
-                <p class="mt-1 text-sm text-gray-500">Enter a clear, specific topic for your project</p>
+        <!-- Project Generation Form -->
+        <div class="soft-card glass-effect animate-slide-in-up">
+            <div class="mb-8">
+                <h2 class="font-display text-2xl font-bold text-neo-black mb-2">Project Details</h2>
+                <p class="text-neo-medium-gray">Fill in the information below to generate your academic project</p>
             </div>
 
-            <!-- Student Information -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label for="student_name" class="block text-sm font-medium text-gray-700 mb-2">
-                        Student Name *
+            <form method="POST" action="{{ url_for('projects.generate') }}" class="space-y-8">
+                <!-- Project Topic -->
+                <div class="space-y-2">
+                    <label for="topic" class="soft-label">
+                        <i class="fas fa-lightbulb mr-2 text-neo-soft-yellow"></i>
+                        Project Topic
                     </label>
-                    <input type="text" id="student_name" name="student_name" required
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                           placeholder="Your full name"
-                           value="{{ request.form.student_name or '' }}">
+                    <input type="text" id="topic" name="topic" required
+                           class="soft-input"
+                           placeholder="e.g., Machine Learning Applications in Healthcare"
+                           value="{{ request.form.topic or '' }}">
+                    <p class="text-sm text-neo-medium-gray">Enter a clear, specific topic for your project</p>
                 </div>
 
-                <div>
-                    <label for="school" class="block text-sm font-medium text-gray-700 mb-2">
-                        School/Department *
-                    </label>
-                    <input type="text" id="school" name="school" required
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                           placeholder="e.g., School of Computer Science"
-                           value="{{ request.form.school or '' }}">
-                </div>
-            </div>
+                <!-- Student Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label for="student_name" class="soft-label">
+                            <i class="fas fa-user mr-2 text-neo-soft-blue"></i>
+                            Student Name
+                        </label>
+                        <input type="text" id="student_name" name="student_name" required
+                               class="soft-input"
+                               placeholder="Your full name"
+                               value="{{ request.form.student_name or '' }}">
+                    </div>
 
-            <!-- Academic Information -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">
-                        Subject Area *
-                    </label>
-                    <input type="text" id="subject" name="subject" required
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                           placeholder="e.g., Information Technology"
-                           value="{{ request.form.subject or '' }}">
-                </div>
-
-                <div>
-                    <label for="supervisor_name" class="block text-sm font-medium text-gray-700 mb-2">
-                        Supervisor Name *
-                    </label>
-                    <input type="text" id="supervisor_name" name="supervisor_name" required
-                           class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                           placeholder="Dr. John Smith"
-                           value="{{ request.form.supervisor_name or '' }}">
-                </div>
-            </div>
-
-            <!-- Program Information -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                    <label for="degree_type" class="block text-sm font-medium text-gray-700 mb-2">
-                        Degree Type *
-                    </label>
-                    <select id="degree_type" name="degree_type" required
-                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <option value="">Select degree type</option>
-                        <option value="Bachelor of Science" {{ 'selected' if request.form.degree_type == 'Bachelor of Science' }}>Bachelor of Science</option>
-                        <option value="Bachelor of Arts" {{ 'selected' if request.form.degree_type == 'Bachelor of Arts' }}>Bachelor of Arts</option>
-                        <option value="Bachelor of Technology" {{ 'selected' if request.form.degree_type == 'Bachelor of Technology' }}>Bachelor of Technology</option>
-                        <option value="Master of Science" {{ 'selected' if request.form.degree_type == 'Master of Science' }}>Master of Science</option>
-                        <option value="Master of Arts" {{ 'selected' if request.form.degree_type == 'Master of Arts' }}>Master of Arts</option>
-                        <option value="Master of Technology" {{ 'selected' if request.form.degree_type == 'Master of Technology' }}>Master of Technology</option>
-                        <option value="Diploma" {{ 'selected' if request.form.degree_type == 'Diploma' }}>Diploma</option>
-                        <option value="Certificate" {{ 'selected' if request.form.degree_type == 'Certificate' }}>Certificate</option>
-                    </select>
+                    <div class="space-y-2">
+                        <label for="school" class="soft-label">
+                            <i class="fas fa-university mr-2 text-neo-soft-purple"></i>
+                            School/Department
+                        </label>
+                        <input type="text" id="school" name="school" required
+                               class="soft-input"
+                               placeholder="e.g., School of Computer Science"
+                               value="{{ request.form.school or '' }}">
+                    </div>
                 </div>
 
-                <div>
-                    <label for="research_type" class="block text-sm font-medium text-gray-700 mb-2">
-                        Research Type *
-                    </label>
-                    <select id="research_type" name="research_type" required
-                            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-                        <option value="">Select research type</option>
-                        <option value="Quantitative" {{ 'selected' if request.form.research_type == 'Quantitative' }}>Quantitative Research</option>
-                        <option value="Qualitative" {{ 'selected' if request.form.research_type == 'Qualitative' }}>Qualitative Research</option>
-                        <option value="Mixed Methods" {{ 'selected' if request.form.research_type == 'Mixed Methods' }}>Mixed Methods</option>
-                        <option value="Case Study" {{ 'selected' if request.form.research_type == 'Case Study' }}>Case Study</option>
-                        <option value="Experimental" {{ 'selected' if request.form.research_type == 'Experimental' }}>Experimental</option>
-                        <option value="Theoretical" {{ 'selected' if request.form.research_type == 'Theoretical' }}>Theoretical</option>
-                        <option value="Literature Review" {{ 'selected' if request.form.research_type == 'Literature Review' }}>Literature Review</option>
-                    </select>
+                <!-- Academic Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label for="subject" class="soft-label">
+                            <i class="fas fa-book mr-2 text-neo-soft-green"></i>
+                            Subject Area
+                        </label>
+                        <input type="text" id="subject" name="subject" required
+                               class="soft-input"
+                               placeholder="e.g., Information Technology"
+                               value="{{ request.form.subject or '' }}">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="supervisor_name" class="soft-label">
+                            <i class="fas fa-user-tie mr-2 text-neo-soft-orange"></i>
+                            Supervisor Name
+                        </label>
+                        <input type="text" id="supervisor_name" name="supervisor_name" required
+                               class="soft-input"
+                               placeholder="Dr. John Smith"
+                               value="{{ request.form.supervisor_name or '' }}">
+                    </div>
                 </div>
-            </div>
 
-            <!-- Additional Instructions -->
-            <div>
-                <label for="additional_instructions" class="block text-sm font-medium text-gray-700 mb-2">
-                    Additional Instructions (Optional)
-                </label>
-                <textarea id="additional_instructions" name="additional_instructions" rows="4"
-                          class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                          placeholder="Any specific requirements, formatting preferences, or additional details...">{{ request.form.additional_instructions or '' }}</textarea>
-                <p class="mt-1 text-sm text-gray-500">Provide any specific requirements or guidelines for your project</p>
-            </div>
+                <!-- Program Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label for="degree_type" class="soft-label">
+                            <i class="fas fa-graduation-cap mr-2 text-neo-soft-indigo"></i>
+                            Degree Type
+                        </label>
+                        <select id="degree_type" name="degree_type" required class="soft-input">
+                            <option value="">Select degree type</option>
+                            <option value="Bachelor of Science" {{ 'selected' if request.form.degree_type == 'Bachelor of Science' }}>Bachelor of Science</option>
+                            <option value="Bachelor of Arts" {{ 'selected' if request.form.degree_type == 'Bachelor of Arts' }}>Bachelor of Arts</option>
+                            <option value="Bachelor of Technology" {{ 'selected' if request.form.degree_type == 'Bachelor of Technology' }}>Bachelor of Technology</option>
+                            <option value="Master of Science" {{ 'selected' if request.form.degree_type == 'Master of Science' }}>Master of Science</option>
+                            <option value="Master of Arts" {{ 'selected' if request.form.degree_type == 'Master of Arts' }}>Master of Arts</option>
+                            <option value="Master of Technology" {{ 'selected' if request.form.degree_type == 'Master of Technology' }}>Master of Technology</option>
+                            <option value="Diploma" {{ 'selected' if request.form.degree_type == 'Diploma' }}>Diploma</option>
+                            <option value="Certificate" {{ 'selected' if request.form.degree_type == 'Certificate' }}>Certificate</option>
+                        </select>
+                    </div>
 
-            <!-- Cost Information -->
-            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                <div class="flex items-start">
-                    <svg class="w-5 h-5 text-blue-600 mt-0.5 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
-                    </svg>
-                    <div>
-                        <h3 class="text-sm font-medium text-blue-800">Project Generation Cost</h3>
-                        <div class="mt-1 text-sm text-blue-700">
-                            <p>• Initial project setup: <strong>1 credit</strong></p>
-                            <p>• Each chapter generation: <strong>1 credit per chapter</strong></p>
-                            <p>• Complete project (8 chapters): <strong>~8-10 credits total</strong></p>
+                    <div class="space-y-2">
+                        <label for="research_type" class="soft-label">
+                            <i class="fas fa-microscope mr-2 text-neo-soft-teal"></i>
+                            Research Type
+                        </label>
+                        <select id="research_type" name="research_type" required class="soft-input">
+                            <option value="">Select research type</option>
+                            <option value="Quantitative" {{ 'selected' if request.form.research_type == 'Quantitative' }}>Quantitative Research</option>
+                            <option value="Qualitative" {{ 'selected' if request.form.research_type == 'Qualitative' }}>Qualitative Research</option>
+                            <option value="Mixed Methods" {{ 'selected' if request.form.research_type == 'Mixed Methods' }}>Mixed Methods</option>
+                            <option value="Case Study" {{ 'selected' if request.form.research_type == 'Case Study' }}>Case Study</option>
+                            <option value="Experimental" {{ 'selected' if request.form.research_type == 'Experimental' }}>Experimental</option>
+                            <option value="Theoretical" {{ 'selected' if request.form.research_type == 'Theoretical' }}>Theoretical</option>
+                            <option value="Literature Review" {{ 'selected' if request.form.research_type == 'Literature Review' }}>Literature Review</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Additional Instructions -->
+                <div class="space-y-2">
+                    <label for="additional_instructions" class="soft-label">
+                        <i class="fas fa-edit mr-2 text-neo-soft-pink"></i>
+                        Additional Instructions <span class="text-neo-medium-gray">(Optional)</span>
+                    </label>
+                    <textarea id="additional_instructions" name="additional_instructions" rows="4"
+                              class="soft-input soft-textarea"
+                              placeholder="Any specific requirements, formatting preferences, or additional details...">{{ request.form.additional_instructions or '' }}</textarea>
+                    <p class="text-sm text-neo-medium-gray">Provide any specific requirements or guidelines for your project</p>
+                </div>
+
+                <!-- Cost Information -->
+                <div class="soft-card bg-gradient-to-r from-neo-bg-blue to-neo-bg-indigo border-l-4 border-neo-soft-blue">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-neo-soft-blue rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fas fa-info-circle text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-semibold text-neo-black mb-2">Project Generation Cost</h3>
+                            <div class="space-y-1 text-sm text-neo-dark-gray">
+                                <p><span class="inline-block w-2 h-2 bg-neo-soft-blue rounded-full mr-2"></span>Initial project setup: <strong>1 credit</strong></p>
+                                <p><span class="inline-block w-2 h-2 bg-neo-soft-green rounded-full mr-2"></span>Each chapter generation: <strong>1 credit per chapter</strong></p>
+                                <p><span class="inline-block w-2 h-2 bg-neo-soft-purple rounded-full mr-2"></span>Complete project (8 chapters): <strong>~8-10 credits total</strong></p>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row gap-4 pt-6">
-                <button type="submit"
-                        class="flex-1 bg-blue-600 text-white px-6 py-3 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200 font-medium">
-                    <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                    </svg>
-                    Generate Project (1 Credit)
-                </button>
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-8">
+                    <button type="submit" id="generateBtn"
+                            class="soft-button soft-button-primary soft-button-lg flex-1 hover-glow">
+                        <i class="fas fa-magic mr-2"></i>
+                        <span>Generate Project (1 Credit)</span>
+                    </button>
 
-                <a href="{{ url_for('dashboard') }}"
-                   class="flex-1 sm:flex-initial bg-gray-600 text-white px-6 py-3 rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition duration-200 font-medium text-center">
-                    Cancel
-                </a>
-            </div>
+                    <a href="{{ url_for('dashboard') }}"
+                       class="soft-button soft-button-secondary soft-button-lg sm:w-auto text-center">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        Back to Dashboard
+                    </a>
+                </div>
 
-            <!-- Low Credits Warning -->
-            {% if credits < 10 %}
-            <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                <div class="flex items-start">
-                    <svg class="w-5 h-5 text-yellow-600 mt-0.5 mr-3" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
-                    </svg>
-                    <div>
-                        <h3 class="text-sm font-medium text-yellow-800">Low Credits Warning</h3>
-                        <p class="mt-1 text-sm text-yellow-700">
-                            You have {{ credits }} credits remaining. Consider purchasing more credits to complete a full project.
-                            <a href="{{ url_for('payments.buy_credits') }}" class="font-medium underline hover:no-underline">
-                                Buy Credits
+                <!-- Low Credits Warning -->
+                {% if credits < 10 %}
+                <div class="soft-card bg-gradient-to-r from-neo-bg-yellow to-neo-bg-orange border-l-4 border-neo-soft-yellow animate-soft-pulse">
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-neo-soft-yellow rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                            <i class="fas fa-exclamation-triangle text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display font-semibold text-neo-black mb-2">Low Credits Warning</h3>
+                            <p class="text-sm text-neo-dark-gray mb-3">
+                                You have <strong class="text-neo-soft-orange">{{ credits }} credits</strong> remaining. Consider purchasing more credits to complete a full project.
+                            </p>
+                            <a href="{{ url_for('payments.buy_credits') }}" 
+                               class="soft-button soft-button-warning soft-button-sm hover-lift">
+                                <i class="fas fa-shopping-cart mr-2"></i>
+                                Buy Credits Now
                             </a>
-                        </p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            {% endif %}
-        </form>
-    </div>
+                {% endif %}
+            </form>
+        </div>
 
-    <!-- Guidelines -->
-    <div class="mt-8 bg-gray-50 rounded-lg p-6">
-        <h2 class="text-lg font-semibold text-gray-900 mb-4">📋 Generation Guidelines</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-gray-600">
-            <div>
-                <h3 class="font-medium text-gray-800 mb-2">What You'll Get:</h3>
-                <ul class="space-y-1">
-                    <li>• Complete project structure</li>
-                    <li>• Academic formatting</li>
-                    <li>• Literature review</li>
-                    <li>• Methodology section</li>
-                    <li>• Data analysis</li>
-                    <li>• Conclusions and recommendations</li>
-                </ul>
+        <!-- Guidelines -->
+        <div class="soft-card glass-effect animate-slide-in-up mt-8">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-gradient-purple rounded-full mb-4">
+                    <i class="fas fa-lightbulb text-white text-xl"></i>
+                </div>
+                <h2 class="font-display text-2xl font-bold text-neo-black mb-2">Generation Guidelines</h2>
+                <p class="text-neo-medium-gray">Everything you need to know about creating your project</p>
             </div>
-            <div>
-                <h3 class="font-medium text-gray-800 mb-2">Tips for Best Results:</h3>
-                <ul class="space-y-1">
-                    <li>• Be specific with your topic</li>
-                    <li>• Provide clear additional instructions</li>
-                    <li>• Choose appropriate research type</li>
-                    <li>• Review generated content carefully</li>
-                    <li>• Use correction feature if needed</li>
-                </ul>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-4">
+                    <h3 class="font-display font-semibold text-neo-black mb-3 flex items-center">
+                        <i class="fas fa-check-circle text-neo-soft-green mr-2"></i>
+                        What You'll Get
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-blue rounded-full mr-3"></span>
+                            Complete project structure
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-green rounded-full mr-3"></span>
+                            Academic formatting (APA style)
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-purple rounded-full mr-3"></span>
+                            Literature review section
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-orange rounded-full mr-3"></span>
+                            Methodology section
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-teal rounded-full mr-3"></span>
+                            Data analysis & results
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-pink rounded-full mr-3"></span>
+                            Conclusions & recommendations
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="space-y-4">
+                    <h3 class="font-display font-semibold text-neo-black mb-3 flex items-center">
+                        <i class="fas fa-star text-neo-soft-yellow mr-2"></i>
+                        Tips for Best Results
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-blue rounded-full mr-3"></span>
+                            Be specific with your topic
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-green rounded-full mr-3"></span>
+                            Provide clear additional instructions
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-purple rounded-full mr-3"></span>
+                            Choose appropriate research type
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-orange rounded-full mr-3"></span>
+                            Review generated content carefully
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-teal rounded-full mr-3"></span>
+                            Use correction feature if needed
+                        </div>
+                        <div class="flex items-center text-neo-dark-gray">
+                            <span class="w-2 h-2 bg-neo-soft-pink rounded-full mr-3"></span>
+                            Contact support for help
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </div>
 {% endblock %}
 
-{% block scripts %}
+{% block extra_scripts %}
 <script>
-// Form validation
+// Enhanced form interactions with modern animations
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.querySelector('form');
-    const submitButton = form.querySelector('button[type="submit"]');
+    const submitButton = document.getElementById('generateBtn');
+    const inputs = form.querySelectorAll('.soft-input');
 
+    // Enhanced form submission with loading state
     form.addEventListener('submit', function(e) {
-        // Disable submit button to prevent double submission
         submitButton.disabled = true;
+        submitButton.classList.add('animate-shimmer');
         submitButton.innerHTML = `
-            <svg class="w-5 h-5 inline mr-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-            </svg>
-            Generating Project...
+            <div class="flex items-center">
+                <div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                <span>Generating Your Project...</span>
+            </div>
         `;
 
-        // Re-enable after 5 seconds in case of issues
+        // Add loading overlay effect
+        const loadingOverlay = document.createElement('div');
+        loadingOverlay.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+        loadingOverlay.innerHTML = `
+            <div class="soft-card text-center max-w-md animate-fade-in">
+                <div class="w-16 h-16 bg-gradient-blue rounded-full flex items-center justify-center mx-auto mb-4">
+                    <div class="w-8 h-8 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                </div>
+                <h3 class="font-display text-xl font-bold text-neo-black mb-2">Creating Your Project</h3>
+                <p class="text-neo-medium-gray">Please wait while our AI generates your academic project...</p>
+            </div>
+        `;
+        document.body.appendChild(loadingOverlay);
+
+        // Re-enable after timeout (fallback)
         setTimeout(() => {
             submitButton.disabled = false;
+            submitButton.classList.remove('animate-shimmer');
             submitButton.innerHTML = `
-                <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                </svg>
-                Generate Project (1 Credit)
+                <i class="fas fa-magic mr-2"></i>
+                <span>Generate Project (1 Credit)</span>
             `;
-        }, 5000);
+            if (document.body.contains(loadingOverlay)) {
+                document.body.removeChild(loadingOverlay);
+            }
+        }, 10000);
     });
 
-    // Auto-save form data to localStorage
+    // Enhanced input animations and interactions
+    inputs.forEach(input => {
+        // Focus animations
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('animate-slide-in-right');
+            this.style.transform = 'scale(1.02)';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('animate-slide-in-right');
+            this.style.transform = 'scale(1)';
+        });
+
+        // Typing animations
+        input.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                this.classList.add('border-neo-soft-green');
+                this.classList.remove('border-neo-medium-gray');
+            } else {
+                this.classList.remove('border-neo-soft-green');
+                this.classList.add('border-neo-medium-gray');
+            }
+        });
+    });
+
+    // Auto-save with visual feedback
     const formElements = form.querySelectorAll('input, select, textarea');
     formElements.forEach(element => {
         // Load saved data
         const savedValue = localStorage.getItem(`project_form_${element.name}`);
         if (savedValue && !element.value) {
             element.value = savedValue;
+            element.classList.add('border-neo-soft-blue');
         }
 
-        // Save data on change
+        // Save data with animation
         element.addEventListener('change', function() {
             localStorage.setItem(`project_form_${element.name}`, element.value);
+            
+            // Show save indicator
+            const saveIndicator = document.createElement('div');
+            saveIndicator.className = 'fixed top-4 right-4 bg-neo-soft-green text-white px-3 py-2 rounded-lg text-sm animate-slide-in-right';
+            saveIndicator.innerHTML = '<i class="fas fa-check mr-1"></i>Saved';
+            document.body.appendChild(saveIndicator);
+            
+            setTimeout(() => {
+                if (document.body.contains(saveIndicator)) {
+                    document.body.removeChild(saveIndicator);
+                }
+            }, 2000);
         });
     });
 
-    // Clear saved data on successful submission
-    form.addEventListener('submit', function() {
-        formElements.forEach(element => {
-            localStorage.removeItem(`project_form_${element.name}`);
+    // Form validation with visual feedback
+    function validateForm() {
+        const requiredFields = form.querySelectorAll('[required]');
+        let isValid = true;
+        
+        requiredFields.forEach(field => {
+            if (!field.value.trim()) {
+                field.classList.add('border-neo-soft-orange', 'animate-soft-bounce');
+                isValid = false;
+                
+                setTimeout(() => {
+                    field.classList.remove('animate-soft-bounce');
+                }, 1000);
+            } else {
+                field.classList.remove('border-neo-soft-orange');
+                field.classList.add('border-neo-soft-green');
+            }
+        });
+        
+        return isValid;
+    }
+
+    // Real-time form validation
+    form.addEventListener('input', function() {
+        const allRequired = form.querySelectorAll('[required]');
+        const filledRequired = Array.from(allRequired).filter(field => field.value.trim());
+        
+        if (filledRequired.length === allRequired.length) {
+            submitButton.classList.add('hover-glow');
+            submitButton.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.5)';
+        } else {
+            submitButton.classList.remove('hover-glow');
+            submitButton.style.boxShadow = '';
+        }
+    });
+
+    // Smooth scroll animations for form sections
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-fade-in');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    // Observe form sections
+    document.querySelectorAll('.space-y-2, .space-y-8 > div').forEach(section => {
+        observer.observe(section);
+    });
+
+    // Enhanced tooltip functionality for info icons
+    document.querySelectorAll('[data-tooltip]').forEach(element => {
+        element.addEventListener('mouseenter', function() {
+            const tooltip = document.createElement('div');
+            tooltip.className = 'absolute bg-neo-black text-white px-2 py-1 rounded text-xs z-50 animate-fade-in';
+            tooltip.textContent = this.dataset.tooltip;
+            tooltip.style.top = '100%';
+            tooltip.style.left = '50%';
+            tooltip.style.transform = 'translateX(-50%)';
+            this.appendChild(tooltip);
+        });
+
+        element.addEventListener('mouseleave', function() {
+            const tooltip = this.querySelector('.absolute');
+            if (tooltip) {
+                this.removeChild(tooltip);
+            }
         });
     });
 });

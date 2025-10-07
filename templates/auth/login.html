@@ -1,52 +1,52 @@
 {% extends "base.html" %} {% block title %}LOGIN - PROJECTWRIGHT{% endblock %}
 {% block content %}
-<div class="bg-neo-light-gray min-h-screen flex items-center justify-center py-12 px-4 relative overflow-hidden">
-    <!-- Background geometric elements -->
-    <div class="absolute top-20 left-10 w-32 h-32 bg-neo-soft-yellow soft-border soft-rounded opacity-20 animate-soft-float"></div>
-    <div class="absolute bottom-20 right-10 w-24 h-24 bg-neo-soft-blue soft-border soft-rounded rotate-soft-1 opacity-25"></div>
-    <div class="absolute top-1/3 right-1/4 w-16 h-16 bg-neo-soft-pink soft-border soft-rounded skew-soft-1 opacity-30"></div>
-    <div class="subtle-pattern absolute inset-0 opacity-5"></div>
+<div class="min-h-screen bg-gradient-to-br from-neo-bg-blue to-neo-bg-purple flex items-center justify-center py-12 px-4 relative overflow-hidden brutal-pattern-diagonal">
+    <!-- Neobrutalist geometric background elements -->
+    <div class="absolute top-20 left-10 w-32 h-32 bg-neo-soft-yellow brutal-effect opacity-70 animate-soft-float brutal-shape-square"></div>
+    <div class="absolute bottom-20 right-10 w-24 h-24 bg-neo-soft-blue brutal-effect rotate-12 opacity-60"></div>
+    <div class="absolute top-1/3 right-1/4 w-16 h-16 bg-neo-soft-pink brutal-effect skew-y-6 opacity-50 brutal-shape-triangle"></div>
+    <div class="absolute top-1/2 left-1/3 w-12 h-12 bg-neo-soft-green brutal-effect opacity-40"></div>
 
     <div class="max-w-md w-full space-y-8 relative z-10">
         <!-- Header -->
         <div class="text-center">
             <div class="flex justify-center mb-6">
-                <div class="w-20 h-20 bg-neo-white soft-border soft-rounded flex items-center justify-center shadow-soft">
-                    <i class="fas fa-user text-neo-soft-blue text-3xl"></i>
+                <div class="w-20 h-20 bg-neo-soft-blue brutal-effect flex items-center justify-center brutal-shape-square">
+                    <i class="fas fa-user text-white text-3xl"></i>
                 </div>
             </div>
 
             <h1 class="font-display text-4xl md:text-5xl font-bold text-neo-black mb-4">
-                Welcome Back
+                <span class="brutal-highlight">Welcome</span> Back
             </h1>
 
-            <div class="soft-card bg-neo-white mb-6">
-                <p class="font-bold text-sm uppercase tracking-wider text-neo-medium-gray">
-                    Access Your Account
+            <div class="soft-card brutal-effect bg-neo-white mb-6 brutal-pattern-dots">
+                <p class="font-bold text-sm uppercase tracking-wider text-neo-black">
+                    Access Your <span class="brutal-highlight bg-neo-soft-blue text-neo-white">Account</span>
                 </p>
             </div>
 
-            <p class="text-neo-medium-gray font-medium text-sm">
+            <p class="text-neo-medium-gray font-bold text-sm">
                 Don't have an account? 
-                <a href="{{ url_for('auth.signup') }}" class="text-neo-soft-blue hover:text-neo-soft-green transition-colors underline">
+                <a href="{{ url_for('auth.signup') }}" class="brutal-highlight bg-neo-soft-green text-neo-black hover:bg-neo-soft-blue hover:text-neo-white transition-colors">
                     Create one here
                 </a>
             </p>
         </div>
 
         <!-- Login Form -->
-        <div class="soft-card bg-neo-white p-8 shadow-soft">
+        <div class="soft-card brutal-effect bg-neo-white p-8 brutal-pattern-grid">
             <form method="POST" class="space-y-6">
                 {{ form.hidden_tag() }}
 
                 <!-- Email Field -->
                 <div>
-                    {{ form.email.label(class="block font-medium text-sm uppercase tracking-wider mb-3 text-neo-black") }}
+                    {{ form.email.label(class="soft-label") }}
                     {{ form.email(class="soft-input w-full text-base font-medium", placeholder="Enter your email address") }}
                     {% if form.email.errors %}
                     <div class="mt-2">
                         {% for error in form.email.errors %}
-                        <div class="soft-alert soft-alert-error text-xs">
+                        <div class="soft-card brutal-effect bg-neo-bg-orange text-xs">
                             <i class="fas fa-exclamation-triangle mr-2"></i>{{ error }}
                         </div>
                         {% endfor %}
@@ -56,7 +56,7 @@
 
                 <!-- Password Field -->
                 <div>
-                    {{ form.password.label(class="block font-medium text-sm uppercase tracking-wider mb-3 text-neo-black") }}
+                    {{ form.password.label(class="soft-label") }}
                     <div class="relative">
                         {{ form.password(class="soft-input w-full text-base font-medium pr-12", placeholder="Enter your password", id="password-input") }}
                         <button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-neo-medium-gray hover:text-neo-black transition-colors">
@@ -67,7 +67,7 @@
                     {% if form.password.errors %}
                     <div class="mt-2">
                         {% for error in form.password.errors %}
-                        <div class="soft-alert soft-alert-error text-xs">
+                        <div class="soft-card brutal-effect bg-neo-bg-orange text-xs">
                             <i class="fas fa-exclamation-triangle mr-2"></i>{{ error }}
                         </div>
                         {% endfor %}
@@ -80,10 +80,10 @@
                     <div class="relative">
                         {{ form.remember_me(class="sr-only", id="remember-checkbox") }}
                         <label for="remember-checkbox" class="flex items-center cursor-pointer group">
-                            <div class="w-5 h-5 bg-neo-white soft-border shadow-soft-sm group-hover:bg-neo-soft-yellow transition-colors flex items-center justify-center">
+                            <div class="w-5 h-5 bg-neo-white brutal-effect group-hover:bg-neo-soft-yellow transition-colors flex items-center justify-center">
                                 <i class="fas fa-check text-neo-black text-xs hidden" id="check-icon"></i>
                             </div>
-                            <span class="ml-3 font-medium text-sm text-neo-black group-hover:text-neo-soft-blue transition-colors">
+                            <span class="ml-3 font-bold text-sm text-neo-black group-hover:text-neo-soft-blue transition-colors">
                                 Remember me
                             </span>
                         </label>
@@ -97,12 +97,12 @@
             </form>
 
             <!-- Additional Links -->
-            <div class="mt-6 pt-6 soft-border-t">
+            <div class="mt-6 pt-6 border-t-2 border-neo-black">
                 <div class="text-center space-y-3">
-                    <a href="#" class="block text-neo-soft-blue hover:text-neo-soft-green font-medium text-sm transition-colors">
+                    <a href="#" class="brutal-highlight bg-neo-soft-blue text-neo-white hover:bg-neo-soft-green transition-colors">
                         <i class="fas fa-key mr-2"></i>Forgot password?
                     </a>
-                    <a href="{{ url_for('guidelines') }}" class="block text-neo-soft-orange hover:text-neo-soft-yellow font-medium text-sm transition-colors">
+                    <a href="{{ url_for('guidelines') }}" class="brutal-highlight bg-neo-soft-orange text-neo-white hover:bg-neo-soft-yellow hover:text-neo-black transition-colors">
                         <i class="fas fa-question-circle mr-2"></i>Need help?
                     </a>
                 </div>
@@ -111,10 +111,10 @@
 
         <!-- Social Proof -->
         <div class="text-center">
-            <div class="soft-card bg-neo-bg-blue p-4">
-                <p class="font-medium text-xs uppercase tracking-wider text-neo-medium-gray">
-                    <i class="fas fa-users mr-2"></i>
-                    Trusted by 1000+ students
+            <div class="soft-card brutal-effect bg-neo-bg-blue p-4 brutal-pattern-dots">
+                <p class="font-bold text-sm uppercase tracking-wider text-neo-black">
+                    <i class="fas fa-users mr-2 text-neo-soft-blue"></i>
+                    Trusted by <span class="brutal-highlight bg-neo-soft-blue text-neo-white">1000+</span> students
                 </p>
             </div>
         </div>

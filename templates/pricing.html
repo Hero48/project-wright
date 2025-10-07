@@ -1,32 +1,39 @@
 {% extends "base.html" %} {% block title %}Pricing - ProjectWright{% endblock %}
 {% block content %}
 <!-- Hero Section -->
-<section class="py-16 bg-neo-bg-blue">
-    <div class="subtle-pattern absolute inset-0 opacity-50"></div>
-
-    <!-- Gentle geometric elements -->
+<section class="relative py-20 bg-gradient-to-br from-neo-bg-blue to-neo-bg-purple overflow-hidden brutal-pattern-diagonal">
+    <!-- Neobrutalist geometric background elements -->
     <div
-        class="absolute top-10 right-16 w-16 h-16 bg-neo-soft-pink soft-border soft-rounded opacity-60 animate-soft-float"
+        class="absolute top-20 left-10 w-20 h-20 bg-neo-soft-yellow brutal-effect opacity-80 animate-soft-float brutal-shape-square"
     ></div>
     <div
-        class="absolute bottom-20 left-20 w-12 h-12 bg-neo-soft-green soft-border soft-rounded rotate-soft-1 opacity-50"
+        class="absolute bottom-32 right-16 w-16 h-16 bg-neo-soft-pink brutal-effect rotate-12 opacity-70"
+    ></div>
+    <div
+        class="absolute top-1/3 right-1/4 w-12 h-12 bg-neo-soft-green brutal-effect skew-y-3 opacity-60 brutal-shape-triangle"
+    ></div>
+    <div
+        class="absolute top-1/2 left-1/3 w-8 h-8 bg-neo-soft-teal brutal-effect opacity-50"
     ></div>
 
     <div class="soft-container text-center relative z-10">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-neo-soft-orange brutal-effect mb-6 brutal-shape-square">
+            <i class="fas fa-tag text-white text-2xl"></i>
+        </div>
+        
         <h1
             class="font-display text-4xl md:text-5xl font-bold mb-4 text-neo-black"
         >
-            Student-Friendly Pricing
+            <span class="brutal-highlight">Student-Friendly</span> Pricing
         </h1>
-        <p class="text-lg text-neo-medium-gray max-w-2xl mx-auto mb-6">
-            Choose the perfect credit package for your academic journey. No
-            subscriptions, no hidden fees - just simple, transparent pricing.
+        <p class="text-lg text-neo-medium-gray max-w-2xl mx-auto mb-6 font-bold">
+            Choose the perfect credit package for your academic journey. <span class="brutal-highlight bg-neo-soft-green text-neo-black">No subscriptions</span>, no hidden fees - just simple, transparent pricing.
         </p>
-        <div class="soft-card bg-neo-white max-w-lg mx-auto">
-            <p class="text-neo-black font-medium">
-                <i class="fas fa-check-circle text-neo-soft-green mr-2"></i>
-                Pay only for what you use • University-grade quality • 24/7
-                support
+        <div class="soft-card brutal-effect bg-neo-white max-w-lg mx-auto brutal-pattern-dots">
+            <p class="text-neo-black font-bold">
+                <span class="brutal-highlight bg-neo-soft-green text-neo-black">Pay only for what you use</span> • 
+                <span class="brutal-highlight bg-neo-soft-blue text-neo-white">University-grade quality</span> • 
+                <span class="brutal-highlight bg-neo-soft-pink text-neo-white">24/7 support</span>
             </p>
         </div>
     </div>
@@ -359,32 +366,35 @@
 </section>
 
 <!-- FAQ Section -->
-<section class="py-16 bg-neo-white">
+<section class="py-16 bg-neo-white brutal-pattern-grid">
     <div class="soft-container">
         <div class="text-center mb-12">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-neo-soft-purple brutal-effect mb-6 brutal-shape-triangle">
+                <i class="fas fa-question-circle text-white text-xl"></i>
+            </div>
             <h2 class="font-display text-3xl font-bold mb-4 text-neo-black">
-                Frequently Asked Questions
+                <span class="brutal-highlight">Frequently Asked</span> Questions
             </h2>
-            <p class="text-neo-medium-gray max-w-2xl mx-auto">
-                Got questions? We've got answers. Here are the most common
+            <p class="text-neo-medium-gray max-w-2xl mx-auto font-bold">
+                Got questions? We've got <span class="brutal-highlight bg-neo-soft-blue text-neo-white">answers</span>. Here are the most common
                 questions students ask.
             </p>
         </div>
 
         <div class="max-w-3xl mx-auto space-y-6">
-            <div class="soft-card">
+            <div class="soft-card brutal-effect">
                 <details class="group">
                     <summary
-                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                        class="flex items-center justify-between cursor-pointer font-bold text-neo-black"
                     >
-                        <span>How do credits work?</span>
+                        <span>How do <span class="brutal-highlight bg-neo-soft-blue text-neo-white">credits</span> work?</span>
                         <i
                             class="fas fa-chevron-down group-open:rotate-180 transition-transform"
                         ></i>
                     </summary>
                     <div class="mt-4 text-neo-medium-gray">
-                        <p>
-                            Each project costs 1 credit. Credits don't expire
+                        <p class="font-semibold">
+                            Each project costs <span class="brutal-highlight bg-neo-soft-yellow text-neo-black">1 credit</span>. Credits don't expire
                             and can be used anytime. When you purchase a
                             package, credits are added to your account
                             immediately.
@@ -393,39 +403,38 @@
                 </details>
             </div>
 
-            <div class="soft-card">
+            <div class="soft-card brutal-effect">
                 <details class="group">
                     <summary
-                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                        class="flex items-center justify-between cursor-pointer font-bold text-neo-black"
                     >
-                        <span>Are the projects plagiarism-free?</span>
+                        <span>Are the projects <span class="brutal-highlight bg-neo-soft-green text-neo-black">plagiarism-free</span>?</span>
                         <i
                             class="fas fa-chevron-down group-open:rotate-180 transition-transform"
                         ></i>
                     </summary>
                     <div class="mt-4 text-neo-medium-gray">
-                        <p>
-                            Yes! Every project is uniquely generated by our AI
-                            system. No two projects are the same, ensuring 100%
-                            original content for your academic work.
+                        <p class="font-semibold">
+                            <span class="brutal-highlight bg-neo-soft-green text-neo-black">Yes!</span> Every project is uniquely generated by our AI
+                            system. No two projects are the same, ensuring <span class="brutal-highlight bg-neo-soft-blue text-neo-white">100% original</span> content for your academic work.
                         </p>
                     </div>
                 </details>
             </div>
 
-            <div class="soft-card">
+            <div class="soft-card brutal-effect">
                 <details class="group">
                     <summary
-                        class="flex items-center justify-between cursor-pointer font-semibold text-neo-black"
+                        class="flex items-center justify-between cursor-pointer font-bold text-neo-black"
                     >
-                        <span>Do projects follow university guidelines?</span>
+                        <span>Do projects follow <span class="brutal-highlight bg-neo-soft-purple text-neo-white">university guidelines</span>?</span>
                         <i
                             class="fas fa-chevron-down group-open:rotate-180 transition-transform"
                         ></i>
                     </summary>
                     <div class="mt-4 text-neo-medium-gray">
-                        <p>
-                            Absolutely! Our system is trained on AAMUSTED ITPDLL
+                        <p class="font-semibold">
+                            <span class="brutal-highlight bg-neo-soft-green text-neo-black">Absolutely!</span> Our system is trained on <span class="brutal-highlight bg-neo-soft-yellow text-neo-black">AAMUSTED ITPDLL</span>
                             guidelines and follows proper APA 7th edition
                             formatting. Projects are university-ready upon
                             generation.
@@ -513,14 +522,14 @@
             {% if current_user.is_authenticated %}
             <a
                 href="{{ url_for('projects.generate') }}"
-                class="soft-button bg-neo-white text-neo-soft-blue hover:bg-neo-light-gray text-lg px-8 py-4"
+                class="soft-button soft-button-primary soft-button-lg"
             >
                 <i class="fas fa-magic mr-2"></i>Start Creating Now
             </a>
             {% else %}
             <a
                 href="{{ url_for('auth.signup') }}"
-                class="soft-button bg-neo-white text-neo-soft-blue hover:bg-neo-light-gray text-lg px-8 py-4"
+                class="soft-button soft-button-primary soft-button-lg"
             >
                 <i class="fas fa-user-plus mr-2"></i>Sign Up Free
             </a>
@@ -528,7 +537,7 @@
 
             <a
                 href="{{ url_for('guidelines') }}"
-                class="soft-button border-2 border-neo-white text-neo-white hover:bg-neo-white hover:text-neo-soft-blue text-lg px-8 py-4"
+                class="soft-button soft-button-secondary soft-button-lg"
             >
                 <i class="fas fa-info-circle mr-2"></i>Learn More
             </a>
